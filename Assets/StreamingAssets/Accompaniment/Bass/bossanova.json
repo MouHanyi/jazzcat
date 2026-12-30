@@ -1,0 +1,105 @@
+{
+  "使用说明": "四拍和弦固定 B4. F8 P4. F8。B 根音，2& 重复根音，P 为和弦五音，3 拍五音距下个根音 2–4 个半音时，4& 必弹同向经过音 X，否则重复五音。反拍权重只用于两拍和弦。",
+  "依据": "四拍使用指定的根音、根音、五音、五音或 X。两拍反拍权重参考 Bossa/BassSurvey/Masters.md。",
+  "基础力度": 0.29,
+  "时值比例": 0.84,
+  "演奏限制": {
+    "最低音": 28,
+    "最高音": 53,
+    "回落阈值": 40,
+    "最大跳进": 7
+  },
+  "反拍": {
+    "二拍后": {
+      "根音": 13,
+      "五音": 6,
+      "三音": 2,
+      "七音": 4
+    },
+    "四拍后": {
+      "根音": 17,
+      "五音": 18,
+      "三音": 2,
+      "七音": 3
+    }
+  },
+  "换根趋近概率": 0.22,
+  "下行趋近概率": 0.68,
+  "四拍和弦": {
+    "音型": [
+      {
+        "编号": 1,
+        "权重": 0,
+        "intensity": 100,
+        "steps": [
+          {"action": "B", "duration": "2", "velocity": 127},
+          {"action": "P", "duration": "2", "velocity": 114}
+        ]
+      },
+      {
+        "编号": 2,
+        "权重": 0,
+        "intensity": 100,
+        "steps": [
+          {"action": "B", "duration": "4.", "velocity": 127},
+          {"action": "F", "duration": "8", "velocity": 83},
+          {"action": "P", "duration": "2", "velocity": 114}
+        ]
+      },
+      {
+        "编号": 3,
+        "权重": 0,
+        "intensity": 100,
+        "steps": [
+          {"action": "B", "duration": "2", "velocity": 127},
+          {"action": "P", "duration": "4.", "velocity": 114},
+          {"action": "F", "duration": "8", "velocity": 83}
+        ]
+      },
+      {
+        "编号": 4,
+        "权重": 100,
+        "intensity": 100,
+        "steps": [
+          {"action": "B", "duration": "4.", "velocity": 127},
+          {"action": "F", "duration": "8", "velocity": 83},
+          {"action": "P", "duration": "4.", "velocity": 114},
+          {"action": "F", "duration": "8", "velocity": 83}
+        ]
+      }
+    ]
+  },
+  "两拍和弦": {
+    "音型": [
+      {
+        "编号": 5,
+        "权重": 0,
+        "intensity": 100,
+        "steps": [
+          {"action": "B", "duration": "2", "velocity": 127}
+        ]
+      },
+      {
+        "编号": 6,
+        "权重": 100,
+        "intensity": 100,
+        "steps": [
+          {"action": "B", "duration": "4.", "velocity": 127},
+          {"action": "F", "duration": "8", "velocity": 83}
+        ]
+      }
+    ]
+  },
+  "一拍和弦": {
+    "音型": [
+      {
+        "编号": 7,
+        "权重": 1,
+        "intensity": 100,
+        "steps": [
+          {"action": "B", "duration": "4", "velocity": 127}
+        ]
+      }
+    ]
+  }
+}

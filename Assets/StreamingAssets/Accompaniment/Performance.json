@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "pianoPedal": "chord",
+  "vibesPedal": "off",
+  "melodyIntensity": 100,
+  "vibesDynamics": 100,
+  "melodySwing": 100,
+  "melodySyncopation": 2,
+  "melodyGrace": 109,
+  "melodyGhost": 101,
+  "pianoReverb": 32,
+  "drumReverb": 39,
+  "drumLevels": [
+    100,
+    178,
+    100,
+    146,
+    90,
+    100,
+    100,
+    138,
+    162,
+    172,
+    167
+  ]
+}

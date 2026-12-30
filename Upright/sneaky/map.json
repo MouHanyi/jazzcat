@@ -1,0 +1,542 @@
+[
+ {
+  "pitch": 27,
+  "rr": 1,
+  "cents": 33,
+  "name": "sneakybass_eb2_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_eb2_pluck_rr1.wav",
+  "file": "27-1.wav",
+  "gain": 2.6
+ },
+ {
+  "pitch": 27,
+  "rr": 2,
+  "cents": 33,
+  "name": "sneakybass_eb2_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_eb2_pluck_rr2.wav",
+  "file": "27-2.wav",
+  "gain": 2.6
+ },
+ {
+  "pitch": 28,
+  "rr": 1,
+  "cents": 55,
+  "name": "sneakybass_e2_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_e2_pluck_rr1.wav",
+  "file": "28-1.wav",
+  "gain": 2.1422
+ },
+ {
+  "pitch": 28,
+  "rr": 2,
+  "cents": 55,
+  "name": "sneakybass_e2_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_e2_pluck_rr2.wav",
+  "file": "28-2.wav",
+  "gain": 2.3889
+ },
+ {
+  "pitch": 29,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_f2_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_f2_pluck_rr1.wav",
+  "file": "29-1.wav",
+  "gain": 2.0274
+ },
+ {
+  "pitch": 29,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_f2_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_f2_pluck_rr2.wav",
+  "file": "29-2.wav",
+  "gain": 2.2068
+ },
+ {
+  "pitch": 30,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_gb2_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_gb2_pluck_rr1.wav",
+  "file": "30-1.wav",
+  "gain": 2.6
+ },
+ {
+  "pitch": 30,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_gb2_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_gb2_pluck_rr2.wav",
+  "file": "30-2.wav",
+  "gain": 2.6
+ },
+ {
+  "pitch": 31,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_g2_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_g2_pluck_rr1.wav",
+  "file": "31-1.wav",
+  "gain": 2.6
+ },
+ {
+  "pitch": 31,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_g2_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_g2_pluck_rr2.wav",
+  "file": "31-2.wav",
+  "gain": 2.2618
+ },
+ {
+  "pitch": 32,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_ab2_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_ab2_pluck_rr1.wav",
+  "file": "32-1.wav",
+  "gain": 2.3114
+ },
+ {
+  "pitch": 32,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_ab2_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_ab2_pluck_rr2.wav",
+  "file": "32-2.wav",
+  "gain": 2.4391
+ },
+ {
+  "pitch": 33,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_a2_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_a2_pluck_rr1.wav",
+  "file": "33-1.wav",
+  "gain": 2.2341
+ },
+ {
+  "pitch": 33,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_a2_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_a2_pluck_rr2.wav",
+  "file": "33-2.wav",
+  "gain": 2.1885
+ },
+ {
+  "pitch": 34,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_bb2_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_bb2_pluck_rr1.wav",
+  "file": "34-1.wav",
+  "gain": 1.6324
+ },
+ {
+  "pitch": 34,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_bb2_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_bb2_pluck_rr2.wav",
+  "file": "34-2.wav",
+  "gain": 1.8562
+ },
+ {
+  "pitch": 35,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_b2_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_b2_pluck_rr1.wav",
+  "file": "35-1.wav",
+  "gain": 1.458
+ },
+ {
+  "pitch": 35,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_b2_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_b2_pluck_rr2.wav",
+  "file": "35-2.wav",
+  "gain": 1.4312
+ },
+ {
+  "pitch": 36,
+  "rr": 1,
+  "cents": 12,
+  "name": "sneakybass_c3_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_c3_pluck_rr1.wav",
+  "file": "36-1.wav",
+  "gain": 1.0918
+ },
+ {
+  "pitch": 36,
+  "rr": 2,
+  "cents": 12,
+  "name": "sneakybass_c3_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_c3_pluck_rr2.wav",
+  "file": "36-2.wav",
+  "gain": 1.1162
+ },
+ {
+  "pitch": 37,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_db3_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_db3_pluck_rr1.wav",
+  "file": "37-1.wav",
+  "gain": 1.3278
+ },
+ {
+  "pitch": 37,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_db3_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_db3_pluck_rr2.wav",
+  "file": "37-2.wav",
+  "gain": 1.2345
+ },
+ {
+  "pitch": 38,
+  "rr": 1,
+  "cents": 10,
+  "name": "sneakybass_d3_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_d3_pluck_rr1.wav",
+  "file": "38-1.wav",
+  "gain": 1.664
+ },
+ {
+  "pitch": 38,
+  "rr": 2,
+  "cents": 10,
+  "name": "sneakybass_d3_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_d3_pluck_rr2.wav",
+  "file": "38-2.wav",
+  "gain": 1.4898
+ },
+ {
+  "pitch": 39,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_eb3_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_eb3_pluck_rr1.wav",
+  "file": "39-1.wav",
+  "gain": 1.2057
+ },
+ {
+  "pitch": 39,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_eb3_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_eb3_pluck_rr2.wav",
+  "file": "39-2.wav",
+  "gain": 1.2684
+ },
+ {
+  "pitch": 40,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_e3_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_e3_pluck_rr1.wav",
+  "file": "40-1.wav",
+  "gain": 1.6331
+ },
+ {
+  "pitch": 40,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_e3_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_e3_pluck_rr2.wav",
+  "file": "40-2.wav",
+  "gain": 1.6672
+ },
+ {
+  "pitch": 41,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_f3_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_f3_pluck_rr1.wav",
+  "file": "41-1.wav",
+  "gain": 1.0249
+ },
+ {
+  "pitch": 41,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_f3_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_f3_pluck_rr2.wav",
+  "file": "41-2.wav",
+  "gain": 1.0638
+ },
+ {
+  "pitch": 42,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_gb3_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_gb3_pluck_rr1.wav",
+  "file": "42-1.wav",
+  "gain": 2.5976
+ },
+ {
+  "pitch": 42,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_gb3_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_gb3_pluck_rr2.wav",
+  "file": "42-2.wav",
+  "gain": 2.6
+ },
+ {
+  "pitch": 43,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_g3_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_g3_pluck_rr1.wav",
+  "file": "43-1.wav",
+  "gain": 2.6
+ },
+ {
+  "pitch": 43,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_g3_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_g3_pluck_rr2.wav",
+  "file": "43-2.wav",
+  "gain": 2.4984
+ },
+ {
+  "pitch": 44,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_ab3_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_ab3_pluck_rr1.wav",
+  "file": "44-1.wav",
+  "gain": 2.1261
+ },
+ {
+  "pitch": 44,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_ab3_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_ab3_pluck_rr2.wav",
+  "file": "44-2.wav",
+  "gain": 2.3009
+ },
+ {
+  "pitch": 45,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_a3_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_a3_pluck_rr1.wav",
+  "file": "45-1.wav",
+  "gain": 1.9409
+ },
+ {
+  "pitch": 45,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_a3_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_a3_pluck_rr2.wav",
+  "file": "45-2.wav",
+  "gain": 1.7415
+ },
+ {
+  "pitch": 46,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_bb3_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_bb3_pluck_rr1.wav",
+  "file": "46-1.wav",
+  "gain": 1.9979
+ },
+ {
+  "pitch": 46,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_bb3_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_bb3_pluck_rr2.wav",
+  "file": "46-2.wav",
+  "gain": 1.915
+ },
+ {
+  "pitch": 47,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_b3_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_b3_pluck_rr1.wav",
+  "file": "47-1.wav",
+  "gain": 2.0956
+ },
+ {
+  "pitch": 47,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_b3_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_b3_pluck_rr2.wav",
+  "file": "47-2.wav",
+  "gain": 1.4297
+ },
+ {
+  "pitch": 48,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_c4_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_c4_pluck_rr1.wav",
+  "file": "48-1.wav",
+  "gain": 2.4119
+ },
+ {
+  "pitch": 48,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_c4_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_c4_pluck_rr2.wav",
+  "file": "48-2.wav",
+  "gain": 2.3768
+ },
+ {
+  "pitch": 49,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_db4_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_db4_pluck_rr1.wav",
+  "file": "49-1.wav",
+  "gain": 2.2414
+ },
+ {
+  "pitch": 49,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_db4_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_db4_pluck_rr2.wav",
+  "file": "49-2.wav",
+  "gain": 2.3168
+ },
+ {
+  "pitch": 50,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_d4_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_d4_pluck_rr1.wav",
+  "file": "50-1.wav",
+  "gain": 2.3977
+ },
+ {
+  "pitch": 50,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_d4_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_d4_pluck_rr2.wav",
+  "file": "50-2.wav",
+  "gain": 2.189
+ },
+ {
+  "pitch": 51,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_eb4_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_eb4_pluck_rr1.wav",
+  "file": "51-1.wav",
+  "gain": 2.6
+ },
+ {
+  "pitch": 51,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_eb4_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_eb4_pluck_rr2.wav",
+  "file": "51-2.wav",
+  "gain": 2.6
+ },
+ {
+  "pitch": 52,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_e4_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_e4_pluck_rr1.wav",
+  "file": "52-1.wav",
+  "gain": 2.6
+ },
+ {
+  "pitch": 52,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_e4_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_e4_pluck_rr2.wav",
+  "file": "52-2.wav",
+  "gain": 2.6
+ },
+ {
+  "pitch": 53,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_f4_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_f4_pluck_rr1.wav",
+  "file": "53-1.wav",
+  "gain": 2.5292
+ },
+ {
+  "pitch": 53,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_f4_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_f4_pluck_rr2.wav",
+  "file": "53-2.wav",
+  "gain": 2.6
+ },
+ {
+  "pitch": 54,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_gb4_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_gb4_pluck_rr1.wav",
+  "file": "54-1.wav",
+  "gain": 2.2899
+ },
+ {
+  "pitch": 54,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_gb4_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_gb4_pluck_rr2.wav",
+  "file": "54-2.wav",
+  "gain": 2.5275
+ },
+ {
+  "pitch": 55,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_g4_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_g4_pluck_rr1.wav",
+  "file": "55-1.wav",
+  "gain": 2.6
+ },
+ {
+  "pitch": 55,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_g4_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_g4_pluck_rr2.wav",
+  "file": "55-2.wav",
+  "gain": 2.6
+ },
+ {
+  "pitch": 56,
+  "rr": 1,
+  "cents": 0,
+  "name": "sneakybass_ab4_pluck_rr1.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_ab4_pluck_rr1.wav",
+  "file": "56-1.wav",
+  "gain": 2.1469
+ },
+ {
+  "pitch": 56,
+  "rr": 2,
+  "cents": 0,
+  "name": "sneakybass_ab4_pluck_rr2.wav",
+  "url": "https://raw.githubusercontent.com/sfzinstruments/karoryfer.sneakybass/master/Samples/pluck/sneakybass_ab4_pluck_rr2.wav",
+  "file": "56-2.wav",
+  "gain": 2.3234
+ }
+]

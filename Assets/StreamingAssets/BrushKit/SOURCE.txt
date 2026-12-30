@@ -1,0 +1,14 @@
+Jazz Cat | Studio Brushes
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+Freesound HQ preview sources, filtered, cropped to individual articulations and level matched.
+Snare swishes and taps: Heigh-hoo, brushes_on_snare, phrase.aif
+https://freesound.org/people/Heigh-hoo/sounds/20300/
+https://cdn.freesound.org/previews/20/20300_21830-hq.mp3
+Snare accent: captain k man, Kingsleys Drum Kit, Snare Normal Hit Brushes.wav
+https://freesound.org/people/captain%20k%20man/sounds/125022/
+https://cdn.freesound.org/previews/125/125022_2272910-hq.mp3
+Cymbal: stomachache, drumkit - tight brush, ridebrushloudedge.wav
+https://freesound.org/people/stomachache/sounds/44862/
+https://cdn.freesound.org/previews/44/44862_177850-hq.mp3
+See Tools/brush_kit.py for the exact edits.
+BrushSwell.wav: overlapping softened tails of BrushCrash.wav (stomachache, CC0), shaped with Tools/cymbal_swell.py.

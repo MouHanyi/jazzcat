@@ -1,0 +1,13 @@
+{
+  "name": "jazzcat-studio",
+  "private": true,
+  "version": "0.2.1",
+  "scripts": {
+    "build": "esbuild ui/stage.mjs --bundle --minify --outfile=stage.js"
+  },
+  "devDependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "esbuild": "^0.25.12",
+    "three": "^0.174.0"
+  }
+}

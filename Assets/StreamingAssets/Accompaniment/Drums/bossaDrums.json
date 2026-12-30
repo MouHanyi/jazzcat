@@ -1,0 +1,44 @@
+{
+  "使用说明": "每小节从 1 至 8 编号。first、second 为两小节边击格号。上声部连续八分，脚踩镲 37，底鼓 1458。每两小节按相对权重抽一次，intensity 为整组力度百分比。",
+  "top": "Brush",
+  "topIntensity": 50,
+  "rimIntensity": 84,
+  "hatIntensity": 117,
+  "kickIntensity": 89,
+  "过门说明": "每八小节第4、第8小节末分别抽短、长过门。每格十六分。r 边击，g 轻鬼音，s 军鼓，S 重音，h/m/l 高中低通鼓，- 休止。Brush 模式将边击、军鼓换成刷击。",
+  "fill4": 32,
+  "fill8": 75,
+  "fillIntensity": 90,
+  "shortFills": ["r-gs", "-gr-", "s-g-", "g-r-", "r--s", "s-m-"],
+  "longFills": ["r--gr-s-", "--r-gs-m", "s-g-s-m-", "r-gs--r-", "-gs-h-m-", "s--gh-l-", "g-r--gs-", "r--s-m-l"],
+  "pairs": [
+    {
+      "name": "标准正序",
+      "first": "36",
+      "second": "147",
+      "weight": 40,
+      "intensity": 100
+    },
+    {
+      "name": "标准反序",
+      "first": "147",
+      "second": "36",
+      "weight": 40,
+      "intensity": 100
+    },
+    {
+      "name": "松散",
+      "first": "36",
+      "second": "27",
+      "weight": 10,
+      "intensity": 100
+    },
+    {
+      "name": "紧凑",
+      "first": "124578",
+      "second": "23567",
+      "weight": 0,
+      "intensity": 100
+    }
+  ]
+}

@@ -1,0 +1,1456 @@
+{
+  "version": 2,
+  "name": "swing",
+  "comments": "",
+  "bassLow": "e---",
+  "bassHigh": "g-",
+  "bassBase": "e--",
+  "chordLow": "d-",
+  "chordHigh": "a",
+  "swing": 0.67,
+  "compSwing": 0.67,
+  "pianoExpression": 100,
+  "touchMs": 12,
+  "pianoSpace": 0,
+  "drumSwing": 0.7,
+  "rideContinuity": 0.05,
+  "voicingType": "open",
+  "voicingName": "auto",
+  "bass": [
+    {
+      "intensity": 100,
+      "weight": 0,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "B",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "S",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "C",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "A",
+              "duration": "4",
+              "velocity": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 5,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "B",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "C",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "C",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "A",
+              "duration": "4",
+              "velocity": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 2,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "B",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "S",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "C",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "S",
+              "duration": "4",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 3,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "B",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "S",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "C",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "A",
+              "duration": "8",
+              "velocity": 127
+            },
+            {
+              "action": "A",
+              "duration": "8",
+              "velocity": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 2,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "B",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "S",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "C",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "S",
+              "duration": "8",
+              "velocity": 127
+            },
+            {
+              "action": "A",
+              "duration": "8",
+              "velocity": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 5,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "B",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "C",
+              "duration": "4",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 5,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "B",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "C",
+              "duration": "8",
+              "velocity": 127
+            },
+            {
+              "action": "A",
+              "duration": "8",
+              "velocity": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 3,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "B",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "S",
+              "duration": "4",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 5,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "B",
+              "duration": "4",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 2,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "B",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "A",
+              "duration": "4",
+              "velocity": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 2,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "B",
+              "duration": "8",
+              "velocity": 90
+            },
+            {
+              "action": "C",
+              "duration": "4.",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 10,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "B",
+              "duration": "8",
+              "velocity": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 10,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "B",
+              "duration": "2",
+              "velocity": 127
+            },
+            {
+              "action": "C",
+              "duration": "4",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 100,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "B",
+              "duration": "4+8",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 100,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "B",
+              "duration": "2+4",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 0,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "B",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "C",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "C",
+              "duration": "8",
+              "velocity": 127
+            },
+            {
+              "action": "S",
+              "duration": "8",
+              "velocity": 127
+            },
+            {
+              "action": "S",
+              "duration": "8",
+              "velocity": 127
+            },
+            {
+              "action": "A",
+              "duration": "8",
+              "velocity": 90
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "piano": [
+    {
+      "intensity": 100,
+      "weight": 35,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "X",
+              "duration": "2+4+8",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "8",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 0,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "X",
+              "duration": "2",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "X",
+              "duration": "4",
+              "velocity": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 10,
+      "push": "8/3",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "X",
+              "duration": "1+1+1+1",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 10,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "X",
+              "duration": "2",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 10,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "X",
+              "duration": "4",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 50,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "X",
+              "duration": "2",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "8",
+              "velocity": 127
+            },
+            {
+              "action": "X",
+              "duration": "16",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "4+16",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 50,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "R",
+              "duration": "8",
+              "velocity": 127
+            },
+            {
+              "action": "X",
+              "duration": "16",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "8.",
+              "velocity": 127
+            },
+            {
+              "action": "X",
+              "duration": "2",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "8",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 10,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "X",
+              "duration": "4.",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "8",
+              "velocity": 127
+            },
+            {
+              "action": "X",
+              "duration": "4.",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "8",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 30,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "R",
+              "duration": "8",
+              "velocity": 127
+            },
+            {
+              "action": "X",
+              "duration": "16",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "4+8+16",
+              "velocity": 127
+            },
+            {
+              "action": "X",
+              "duration": "16",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "4+16",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 30,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "X",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "8",
+              "velocity": 127
+            },
+            {
+              "action": "X",
+              "duration": "16",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "2+16",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 96,
+      "weight": 10,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "R",
+              "duration": "8",
+              "velocity": 127
+            },
+            {
+              "action": "X",
+              "duration": "8",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "X",
+              "duration": "4.",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "8",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 96,
+      "weight": 9,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "R",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "X",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "8",
+              "velocity": 127
+            },
+            {
+              "action": "X",
+              "duration": "16",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "4+16",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 92,
+      "weight": 0,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "R",
+              "duration": "4+8",
+              "velocity": 127
+            },
+            {
+              "action": "X",
+              "duration": "8",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "4",
+              "velocity": 127
+            },
+            {
+              "action": "X",
+              "duration": "8",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "8",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intensity": 96,
+      "weight": 5,
+      "push": "",
+      "tracks": [
+        {
+          "part": "",
+          "steps": [
+            {
+              "action": "R",
+              "duration": "4+8",
+              "velocity": 127
+            },
+            {
+              "action": "X",
+              "duration": "4.",
+              "velocity": 127
+            },
+            {
+              "action": "R",
+              "duration": "4",
+              "velocity": 127
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "splitKit": true,
+  "top": "Ride",
+  "hatIntensity": 100,
+  "kickIntensity": 150,
+  "kickChance": 0.1,
+  "ride": [
+    {
+      "intensity": 100,
+      "weight": 44,
+      "steps": [
+        {
+          "action": "X",
+          "duration": "4",
+          "velocity": 110
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 125
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 88
+        },
+        {
+          "action": "X",
+          "duration": "4",
+          "velocity": 111
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 88
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 29,
+      "steps": [
+        {
+          "action": "X",
+          "duration": "4",
+          "velocity": 110
+        },
+        {
+          "action": "X",
+          "duration": "4",
+          "velocity": 125
+        },
+        {
+          "action": "X",
+          "duration": "4",
+          "velocity": 111
+        },
+        {
+          "action": "X",
+          "duration": "4",
+          "velocity": 127
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 13,
+      "steps": [
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 110
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 88
+        },
+        {
+          "action": "X",
+          "duration": "4",
+          "velocity": 125
+        },
+        {
+          "action": "X",
+          "duration": "4",
+          "velocity": 111
+        },
+        {
+          "action": "X",
+          "duration": "4",
+          "velocity": 127
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 14,
+      "steps": [
+        {
+          "action": "X",
+          "duration": "4",
+          "velocity": 110
+        },
+        {
+          "action": "X",
+          "duration": "4",
+          "velocity": 125
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 111
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 88
+        },
+        {
+          "action": "X",
+          "duration": "4",
+          "velocity": 127
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 44,
+      "steps": [
+        {
+          "action": "X",
+          "duration": "4",
+          "velocity": 110
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 125
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 88
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 56,
+      "steps": [
+        {
+          "action": "X",
+          "duration": "4",
+          "velocity": 110
+        },
+        {
+          "action": "X",
+          "duration": "4",
+          "velocity": 125
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 1,
+      "steps": [
+        {
+          "action": "X",
+          "duration": "4",
+          "velocity": 110
+        }
+      ]
+    }
+  ],
+  "snare": [
+    {
+      "intensity": 100,
+      "weight": 42,
+      "steps": [
+        {
+          "action": "R",
+          "duration": "1",
+          "velocity": 127
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 17,
+      "steps": [
+        {
+          "action": "R",
+          "duration": "4",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 50
+        },
+        {
+          "action": "R",
+          "duration": "2+8",
+          "velocity": 50
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 22,
+      "steps": [
+        {
+          "action": "R",
+          "duration": "2+4",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 50
+        },
+        {
+          "action": "R",
+          "duration": "8",
+          "velocity": 50
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 19,
+      "steps": [
+        {
+          "action": "R",
+          "duration": "4",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 50
+        },
+        {
+          "action": "R",
+          "duration": "4+8",
+          "velocity": 50
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 50
+        },
+        {
+          "action": "R",
+          "duration": "8",
+          "velocity": 50
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 56,
+      "steps": [
+        {
+          "action": "R",
+          "duration": "2",
+          "velocity": 127
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 44,
+      "steps": [
+        {
+          "action": "R",
+          "duration": "4",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 50
+        },
+        {
+          "action": "R",
+          "duration": "8",
+          "velocity": 50
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 1,
+      "steps": [
+        {
+          "action": "R",
+          "duration": "4",
+          "velocity": 127
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 24,
+      "steps": [
+        {
+          "action": "R",
+          "duration": "8",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 56
+        },
+        {
+          "action": "R",
+          "duration": "2+4",
+          "velocity": 127
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 30,
+      "steps": [
+        {
+          "action": "R",
+          "duration": "4+8",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 56
+        },
+        {
+          "action": "R",
+          "duration": "2",
+          "velocity": 127
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 26,
+      "steps": [
+        {
+          "action": "R",
+          "duration": "2+8",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 56
+        },
+        {
+          "action": "R",
+          "duration": "4",
+          "velocity": 127
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 26,
+      "steps": [
+        {
+          "action": "R",
+          "duration": "2+4+8",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 56
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 20,
+      "steps": [
+        {
+          "action": "R",
+          "duration": "8",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 56
+        },
+        {
+          "action": "R",
+          "duration": "4+8",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 43
+        },
+        {
+          "action": "R",
+          "duration": "4",
+          "velocity": 127
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 18,
+      "steps": [
+        {
+          "action": "R",
+          "duration": "4+8",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 56
+        },
+        {
+          "action": "R",
+          "duration": "4+8",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 43
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 17,
+      "steps": [
+        {
+          "action": "R",
+          "duration": "8",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 56
+        },
+        {
+          "action": "R",
+          "duration": "4",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 43
+        },
+        {
+          "action": "R",
+          "duration": "4",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 61
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 32,
+      "steps": [
+        {
+          "action": "R",
+          "duration": "8",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 56
+        },
+        {
+          "action": "R",
+          "duration": "4",
+          "velocity": 127
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 36,
+      "steps": [
+        {
+          "action": "R",
+          "duration": "4+8",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 56
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 14,
+      "steps": [
+        {
+          "action": "R",
+          "duration": "8",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 56
+        },
+        {
+          "action": "R",
+          "duration": "8",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 43
+        }
+      ]
+    },
+    {
+      "intensity": 100,
+      "weight": 1,
+      "steps": [
+        {
+          "action": "R",
+          "duration": "8",
+          "velocity": 127
+        },
+        {
+          "action": "X",
+          "duration": "8",
+          "velocity": 56
+        }
+      ]
+    }
+  ],
+  "fill4": 38,
+  "fill8": 80,
+  "fillIntensity": 90,
+  "snareGhostChance": 34,
+  "snareGhostIntensity": 100,
+  "responseIntensity": 90,
+  "oneBeatResponses": [
+    "g-S",
+    "-gS",
+    "shS",
+    "S-m",
+    "gsS"
+  ],
+  "twoBeatResponses": [
+    "--sh-S",
+    "S-g--s",
+    "s-h-gS",
+    "--Sg-m",
+    "-gsh-l",
+    "g-Sh-S"
+  ],
+  "shortFills": [
+    "-sS",
+    "S-s",
+    "shm",
+    "ssS",
+    "gS-",
+    "-gs",
+    "Sg-",
+    "h-S",
+    "gsl",
+    "s--"
+  ],
+  "longFills": [
+    "S-shml",
+    "-sSh-l",
+    "hssm-l",
+    "s-SssS",
+    "S-shsl",
+    "--gShl",
+    "ggSh-m",
+    "hgs-l-",
+    "sS--gS",
+    "gshmSl",
+    "S-g--s",
+    "-sh-gS",
+    "sgSh-l",
+    "h-m-gs"
+  ]
+}

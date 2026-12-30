@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walking · 音型管理</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#18332e;background:#f3f3ed;font:15px/1.6 "Microsoft YaHei UI",sans-serif}
+main,.top{max-width:1100px;margin:auto;padding:0 20px}header{background:#18332e;color:white;padding:14px 0}
+.top,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:12px}header b{font:700 23px Georgia}header a{margin-left:auto;color:#ffd394}
+h1{font-size:25px;margin:24px 0 5px}p{margin:6px 0;color:#47625a}small{color:#526960;font-size:13px}
+.tools{position:sticky;top:0;background:#f3f3ed;padding:12px 0;z-index:1}
+button,select{font:inherit;border:1px solid #bbcfc5;border-radius:8px;padding:7px 12px;color:inherit;background:white;cursor:pointer}
+button:disabled{opacity:.52;cursor:default}#commit{background:#146956;color:white}#undo{margin-left:auto}
+#status{width:100%;font-size:14px;font-weight:bold;color:#146956}#status.error{color:#ab3922}
+.box{background:#fffef9;border-radius:13px;overflow:hidden;margin-bottom:40px;border:1px solid #dce2d9}
+.row{display:grid;grid-template-columns:88px 1.5fr 1fr 1fr 2.15fr;align-items:center;padding:11px 18px;gap:10px;border-bottom:1px solid #e5e8de;font-variant-numeric:tabular-nums}
+label{cursor:pointer}label:hover{background:#edf5ef}input{width:18px;height:18px;accent-color:#176953;vertical-align:middle}
+.row.off{background:#fbefe6}.off strong{color:#a44422;text-decoration:line-through}
+.head{background:#e1e9e1;font-weight:bold;font-size:13px}
+strong{font-size:18px;word-spacing:5px}.bar{display:block;height:4px;background:#288670;border-radius:2px}
+.sample small{display:block}#summary{font-weight:bold;color:#146956}
+@media(max-width:740px){main{padding:0 10px}.row{grid-template-columns:52px 1fr 1fr 1fr;padding:10px;gap:5px;font-size:13px}.sample{grid-column:2/-1}.head .sample{display:none}strong{font-size:15px;word-spacing:0}.tools{gap:5px}button,select{padding:7px;font-size:13px}#undo{margin:0}}
+</style>
+<header><div class="top"><b>Jazz Cat Studio</b> / Walking<a href="/" target="_blank" rel="noopener">打开 Studio ↗</a></div></header>
+<main><h1>贝斯音型与力度</h1>
+<p id="summary"></p>
+<p>四拍从根音 1 开始，X 表示半音趋近。两拍按 「两拍和弦」权重抽取，「半句」后为规则编号。B 根音，C 三或五音，S 音阶音，A 半音趋近。4 为四分音符，8 为八分音符，4. 为附点四分音符。停用只匹配该音级型，其他音型在特定和弦上仍可能弹出相同实音。</p>
+<p>勾选后可先试算。保存会更新当前预设的停用列表和力度（100% 为原力度），保留录音统计。同一地址的新版 Studio 会自动重算当前变奏。旧页面请先刷新一次。</p>
+<label>结尾长根音力度 <input id="ending" type="range" min="0" max="150" style="width:130px"><output id="endingValue"></output></label>
+<div class="tools">
+<select id="length" aria-label="拍数"><option value="4">四拍音型</option><option value="2">两拍音型</option></select>
+<select id="filter" aria-label="显示范围"><option value="all">全部音型</option><option value="used">已出现</option><option value="possible">可用但未出现</option><option value="blocked">受限</option><option value="off">已勾选停用</option></select>
+<button id="undo">撤销修改</button><button id="try">试算 100 版</button><button id="commit">保存音型设置</button>
+<div role="status" id="status"></div></div>
+<div class="box"><div class="row head"><span>停用</span><span>音型 / 规则</span><span>使用次数</span><span>出现版本</span><span class="sample">和弦与实音示例</span></div><div id="list"></div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const note=p=>'C D♭ D E♭ E F G♭ G A♭ A B♭ B'.split(' ')[p%12]+(Math.floor(p/12)-1)
+let intensity={},base,rows=[],off=new Set(),busy=false
+const dirty=()=>base&&(base.ending!==intensity.ending||base.rows.some(r=>r.disabled!==off.has(r.key)||r.intensity!==intensity[r.key]))
+const stale=()=>rows.some(r=>r.disabled!==off.has(r.key))
+function status(msg,error=false){
+ $('status').textContent=msg
+ $('status').className=error?'error':''
+ $('commit').disabled=busy||!dirty()
+ $('try').disabled=busy||!stale()
+ $('undo').disabled=busy||(!dirty()&&rows===base?.rows)
+}
+function paint(){
+ const group=rows.filter(r=>r.beats===+$('length').value).sort((a,b)=>b.count-a.count||b.positions-a.positions)
+ const total=group.reduce((s,r)=>s+r.count,0)
+ const n=group.filter(r=>r.count).length, available=group.filter(r=>r.positions).length
+ $('summary').textContent=['Autumn Leaves','All The Things You Are','Fly Me to the Moon','The Girl from Ipanema','Blue Bossa'][Number(new URLSearchParams(location.search).get('song'))]+' · VAR 00–99　共 '+total+' 个片段，实际出现 '+n+' 种，另有 '+(available-n)+' 种通过局部限制但未选中。'
+ const f=$('filter').value
+ const show=group.filter(r=>f==='all'||(f==='off'?off.has(r.key):f==='used'?r.count:f==='possible'?r.positions&&!r.count:!r.positions&&!r.disabled))
+ $('list').replaceChildren()
+ for(const r of show){
+  const row=document.createElement('div')
+  row.className='row'+(off.has(r.key)?' off':'')
+  const sample=r.notes.map(note).join('　')
+  row.innerHTML='<span><input type="checkbox" aria-label="停用 '+r.key+'"></span><strong>'+r.key+'</strong><span>'+r.count+' · '+(100*r.count/total).toFixed(1)+'%<i class="bar" style="width:'+100*r.count/group[0].count+'%"></i></span><span>'+r.variants+' / 100</span><span class="sample">'+(sample?'<small>'+r.example+'</small>'+sample:r.disabled?'已停用':'当前和声或限制不允许')+'</span>'
+  const cb=row.querySelector('input')
+  cb.checked=off.has(r.key)
+  cb.onchange=()=>{
+   if(cb.checked)off.add(r.key);else off.delete(r.key)
+   row.classList.toggle('off',cb.checked)
+   if(f==='off')paint()
+   info()
+  }
+  const level=document.createElement('label')
+  level.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:12px system-ui;color:#146956'
+  level.innerHTML='力度<input type="range" min="0" max="150" style="width:85px;accent-color:#146956"><output></output>'
+  const range=level.querySelector('input')
+  range.value=intensity[r.key]
+  const showLevel=()=>level.lastElementChild.value=range.value+'%'
+  range.oninput=()=>{intensity[r.key]=+range.value;showLevel();info()}
+  showLevel()
+  row.querySelector('strong').append(level)
+  $('list').append(row)
+ }
+ if(!show.length)$('list').textContent='　没有符合条件的音型。'
+}
+function info(){
+ status('勾选停用 '+off.size+' 种 · '+(stale()?'统计尚未更新，请试算或保存':dirty()?'尚未保存':'当前已保存配置'))
+}
+function reset(){
+ rows=base.rows
+ intensity=Object.fromEntries(rows.map(r=>[r.key,r.intensity]))
+ intensity.ending=base.ending
+ $('ending').value=base.ending
+ $('endingValue').value=base.ending+'%'
+ off=new Set(rows.filter(r=>r.disabled).map(r=>r.key))
+ paint();info()
+}
+async function run(save=false){
+ busy=true;document.querySelector('main').inert=true
+ status('正在核对 100 个变奏…')
+ try{
+  const res=await fetch('/walk-patterns',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({profile:new URLSearchParams(location.search).get('profile'),song:Number(new URLSearchParams(location.search).get('song')),...(base?{revision:base.revision,disabled:[...off],intensity,save}:{})})})
+  const data=await res.json()
+  if(data.error)throw Error(data.error)
+  busy=false
+  if(!base||save){base=data;reset()}else{rows=data.rows;paint();info()}
+  if(save){
+   const note='已保存 · 停用 '+off.size+' 种 · 100 个变奏中停用音型出现 '+rows.reduce((n,r)=>n+(r.disabled?r.count:0),0)+' 次'
+   status(note)
+   try{localStorage.setItem('studio.walk.saved',data.revision)}
+   catch{status(note+' · 请刷新 Studio 载入')}
+  }
+ }catch(e){busy=false;status('未保存。'+e.message+'　请恢复部分音型或刷新后重试。',true)}
+ finally{document.querySelector('main').inert=false}
+}
+$('ending').oninput=()=>{intensity.ending=+$('ending').value;$('endingValue').value=intensity.ending+'%';info()}
+$('length').onchange=$('filter').onchange=paint
+$('try').onclick=()=>run()
+$('undo').onclick=reset
+$('commit').onclick=()=>run(true)
+window.onbeforeunload=e=>{if(dirty()){e.preventDefault();e.returnValue=true}}
+run()
+</script></html>

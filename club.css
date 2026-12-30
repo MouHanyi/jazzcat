@@ -1,0 +1,169 @@
+html{color-scheme:dark}
+body{background:#080708;color:#eee6dd;--paper:#1d1c1d;--line:#ffffff24;--green:#e5b574;--ink:#f7f3ec;--muted:#b9b3ac;font-family:"Segoe UI","Microsoft YaHei UI",sans-serif}
+body:not(.editing){overflow:hidden}
+#club,#scene,#scene canvas{position:fixed;inset:0;width:100%;height:100%}
+#scene{background:radial-gradient(ellipse at 50% 48%,#472523,#070609 75%)}
+#scene:after{content:'';pointer-events:none;position:absolute;inset:0;background:linear-gradient(#040406bd,transparent 25%,transparent 68%,#050406ba 94%,#030304f7),radial-gradient(ellipse at center,transparent 40%,#03020442 76%,#020104ab 100%)}
+#sign{position:absolute;pointer-events:none;transform:translate(-50%,-50%) rotate(-5deg);font:normal clamp(45px,min(6.2vw,10vh),112px)/1 "Brush Script MT","Segoe Script",cursive;color:#ffdfaa;text-shadow:0 0 4px #f98041,0 0 16px #ff7621b5,0 0 44px #ff70129e}
+#rail,#inspector,body.editing header{background:linear-gradient(130deg,#1a1919cf,#0a0a0cd9);backdrop-filter:blur(24px) saturate(.76);border:1px solid #ffffff21;box-shadow:0 16px 60px #0007,inset 0 1px #fff1}
+#rail{position:fixed;left:2.2vw;right:2.2vw;top:2.4vh;border-radius:18px;padding:13px 20px;display:flex;gap:15px;align-items:center;justify-content:space-between}
+#rail>div,#brand,#songControls label{display:flex;align-items:center;gap:9px;white-space:nowrap}
+#brand strong{font:600 22px Georgia;color:#fff6e9;letter-spacing:-.7px}
+#brand svg{width:34px}
+#brand i{font-weight:400;color:#e6be82}
+#rail button,#rail input,#rail select,#inspector button,#desk button,#desk select,#desk input:not([type=range]){background-color:#ffffff09;color:#ede8e0;border-color:#ffffff21;border-radius:9px}
+#rail select,#rail button,#rail input{height:37px;font-size:13px;padding:0 12px}
+#rail button:hover,#desk button:hover,#inspector button:hover{border-color:#d9b18280;background-color:#d2af7421}
+#rail select{width:clamp(155px,15vw,240px)}
+#rail label{color:#b4aba3;font-size:12px}
+option{background-color:#242223;color:#fff}
+#styleButtons{padding:3px;border-radius:10px;background:#07070770}
+#rail #styleButtons button,#desk #styleButtons button{height:31px;padding:0 14px;background:none;border:0;color:#afa7a0}
+#rail #styleButtons button[aria-pressed=true],#desk #styleButtons button[aria-pressed=true]{background:#ffffff1c;color:#f7d29d;box-shadow:inset 0 0 0 1px #e8bc752c}
+#transportHome{position:fixed;bottom:6.2vh;left:50%;transform:translateX(-50%)}
+#transportHome #play{min-width:156px;padding:14px 33px;border-radius:40px;background:linear-gradient(135deg,#fbdfae,#d3a168);color:#251810;font:600 18px "Segoe UI";box-shadow:0 8px 34px #0008,inset 0 1px 0 #fffc,0 0 38px #ffbb5521;border:1px solid #ffe9bb99;transition:.2s}
+#transportHome #play:before{content:"▶";font-size:15px;margin-right:12px}
+#transportHome #play.running:before{content:"■"}
+#transportHome #play:hover{transform:translateY(-2px);filter:brightness(1.12)}
+#hotspots button{position:absolute;z-index:2;transform:translate(-50%,1px);background:#080707c9;backdrop-filter:blur(12px);border:1px solid #fff2;border-radius:30px;color:#ffda9f;padding:5px 14px;font-size:13px;opacity:0;transition:opacity .14s;white-space:nowrap}
+#hotspots button.lit,#hotspots button:focus-visible,#hotspots button:hover{opacity:1}
+#notice{position:fixed;top:14%;left:50%;transform:translateX(-50%);padding:10px 18px;background:#101013e8;border-radius:12px;border:1px solid #fff2;z-index:5}
+#desk{position:fixed;inset:0;visibility:hidden;pointer-events:none;overflow:auto}
+body.editing #desk{position:relative;visibility:visible;pointer-events:auto;z-index:5;overflow:visible;background:#08080bc9;backdrop-filter:blur(22px);min-height:100vh}
+body.editing #club{pointer-events:none}
+body.editing #rail,body.editing #transportHome,body.editing #hotspots{display:none}
+body.editing header{border-width:0 0 1px;padding:13px 2.4vw;gap:14px}
+#desk #styleBar{width:auto;order:0;flex:0 0 auto;border:0;padding:0}
+#desk #styleBar strong{display:none}
+#desk #mix{background:#131313fa;color:#fff}
+#inspector{width:min(438px,96vw);color:#f9efdc;border-radius:22px;padding:26px 28px;background-color:#0a0909b0;max-height:90vh;margin:auto 3vw auto auto}
+#inspector::backdrop{background:linear-gradient(90deg,#0504040f,#03030466)}
+.rackHead,.rackFoot{display:flex;justify-content:space-between;align-items:center}
+#partTag{font:600 11px "Segoe UI";letter-spacing:.21em;color:#e5b77e}
+#partName{font-size:24px;margin:4px 0}
+#inspector #leave{font:24px/1 "Segoe UI";padding:5px 10px;border-radius:50%}
+#sourceInfo{font-size:13px;color:#bab4ae;margin-bottom:20px}
+#effects label{display:grid;grid-template-columns:108px 1fr 60px;font-size:13px;gap:9px;margin:18px 0;color:#ece5dc}
+#effects output{font:14px Consolas;text-align:right;color:#ffd598}
+#effects h3{border-top:1px solid #fff2;padding-top:18px;font-size:13px;letter-spacing:.1em}
+#effects input{appearance:none;background:linear-gradient(to right,#dcb071 var(--fill),#ffffff29 var(--fill));height:4px;width:100%;border:0;padding:0;cursor:pointer}
+#effects input::-webkit-slider-thumb{appearance:none;background:#ffe3b3;width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 4px #fcc27813}
+.rackFoot{border-top:1px solid #fff2;margin-top:25px;padding-top:18px}
+#inspector #deep,#desk #save,#desk #play{background:#ebc187;color:#241a10}
+#desk article,#desk section{background:#121214d9;border:1px solid #ffffff1c;border-radius:16px;padding:16px;box-shadow:none}
+#desk :is(#tabs,#settings,#drumPanel,#seekBar,#upright,.hint,.entry,.pattern,details,.row,.content,#now,#walkWave,#walkNotes>div,.pedal){background-color:#ffffff05;color:#e1dcd4;border-color:#fff2}
+#desk :is(.active,#tabs .active){color:#ffdb9e;background:#644629}
+#desk :is(a,summary,small,#take,.voiceKey span,.prob,#position,#settings b){color:#d7bc99}
+#desk :is(input,select){accent-color:#deb780}
+#desk #score,#desk #drumline{background:#f4ede2;color:#181819;border-radius:10px;padding:5px}
+#desk #drumline{color:#1c1c1c}
+#desk #message{color:#d6c7b4}
+#desk #message.error{color:#ffa07d}
+#desk aside{top:90px}
+#desk #tabs button.active{color:#f9d497}
+@media(max-width:1140px){
+ #rail{padding:10px 12px;gap:6px;left:1vw;right:1vw}
+ #brand strong{font-size:18px}#brand i{display:none}
+ #rail button,#rail select,#rail #styleButtons button{padding:0 9px;font-size:12px}
+ #rail>div{gap:5px}
+}
+@media(max-width:920px){#rail{flex-wrap:wrap}#actions{margin-left:auto}}
+
+
+#inspector.left{margin:auto auto auto 3vw}
+#inspector.left::backdrop{background:linear-gradient(270deg,#0504040f,#03030466)}
+#desk #tabs b,#desk #tabs span{color:#ebc184;background:#35291d}
+#desk .seg{background:#171516}
+#desk .seg button[aria-pressed=true]{background:#614729;color:#ffdb99}
+#desk #walkWave text{fill:#d3b591}
+#desk #walkWave svg text{fill:#967241}
+
+#scene.fallback #sign{left:50%;top:32%}
+#scene.fallback #hotspots{position:absolute;top:50%;left:50%;transform:translateX(-50%);display:flex;gap:16px}
+#scene.fallback button,#hotspots button.missing{opacity:1}
+#scene.fallback button{position:relative;padding:18px}
+#desk #drumMode{background:#191718}
+#desk #drumMode button[aria-pressed=true]{background:#58422a;color:#ffda9e}
+
+#rail,#transportHome{transition:transform .5s cubic-bezier(.2,.78,.25,1),opacity .4s}
+.idle #rail{transform:translateY(-150%);opacity:0}
+.idle #transportHome{transform:translate(-50%,calc(100% + 8vh));opacity:0}
+#rail #profile{width:95px;color:#ebc38a}
+#repeat{position:absolute;left:calc(100% + 13px);top:50%;transform:translateY(-50%);border-radius:50%;width:38px;height:38px;padding:0;color:#f2dfbe;background:#101012a8;border:1px solid #fff4;font:23px "Segoe UI Symbol"}
+#repeat[aria-pressed=true]{background:#e6b878;color:#191310}
+#hotspots button:not(.missing){border:0;background:none;pointer-events:none;padding:0}
+#hotspots button:focus-visible{width:60px;height:4px;background:#f6c981}
+@media(max-width:1300px){#rail{left:1vw;right:1vw;padding:10px;gap:5px}#rail>div{gap:5px}#rail button,#rail #styleButtons button{font-size:12px;padding:0 8px}#rail #brand i{display:none}}
+@media(max-width:1100px){#brand strong{display:none}#rail #song{width:150px}#rail #profile{width:80px}}
+#inspector{margin:0 auto;width:min(1240px,96vw);max-width:96vw;max-height:97vh;border-radius:0 0 26px 26px;padding:0;background:linear-gradient(125deg,#191719e8,#0b0b0dee);overflow:hidden}
+#inspector[open]{animation:pullDown .43s cubic-bezier(.16,.86,.24,1)}
+@keyframes pullDown{from{transform:translateY(-101%)}to{transform:translateY(0)}}
+#inspector::backdrop{background:#05040588;backdrop-filter:blur(8px)}
+.split{display:grid;grid-template-columns:48% 52%;height:min(850px,94vh)}
+#model{position:relative;min-height:0;background:radial-gradient(ellipse at 50% 50%,#72533a55,transparent 67%);border-right:1px solid #ffffff16}
+#model canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#model canvas:active{cursor:grabbing}
+#model #keyView{position:absolute;top:5%;left:50%;transform:translateX(-50%);border-radius:22px;background:#12100fc9;color:#edcc97;font-size:13px;padding:8px 21px}
+#model span{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);color:#b7aaa0;font-size:12px;letter-spacing:.15em;pointer-events:none}
+#rack{display:flex;flex-direction:column;min-height:0;min-width:0;padding:clamp(16px,2.6vw,40px)}
+#scrollRack{overflow:auto;min-height:0;flex:1;padding-right:16px;scrollbar-color:#e4c59163 transparent;scrollbar-width:thin}
+#rack .rackFoot{margin-top:14px;padding-top:14px}
+#rack h3{font-size:14px;color:#efcb93;font-weight:500;border-top:1px solid #fff2;padding-top:15px}
+#rack #performance{display:block}
+#rack #performance .pedal,#rack #ghostPanel,#rack #drumPanel{background:none;color:#efe5da;border:0;padding:0}
+#rack #drumPanel{margin:18px 0}
+#rack #drumLevels{grid-template-columns:1fr 1fr;gap:12px 25px}
+#rack #performance .pedal{margin:0 0 10px;justify-content:space-between}
+#rack select{background:#ffffff0d;border-color:#fff2;max-width:64%;color:#e0d7cf}
+#rack .intensity{display:grid;grid-template-columns:124px 1fr 57px;align-items:center;gap:8px;margin:14px 0;color:#eee4d8;font:13px "Microsoft YaHei UI"}
+#rack input[type=range]{width:100%;accent-color:#e9bc80;padding:0}
+#rack output{color:#eac183;font:14px Consolas;text-align:right}
+#rack #resetPerf{display:none}
+#rack #drumMode{background:#070709}
+#rack #drumMode button[aria-pressed=true]{color:#24170a;background:#e5bc84}
+#desk main{display:block;max-width:1110px}
+#desk aside{position:static}
+body.sheet #desk main>section,body.sheet #customStyle,body.sheet #save,body.sheet #status,body.sheet #upright,body.sheet #tone,body.sheet #desk a,body.sheet #follow,body.sheet #now label{display:none}
+body:not(.sheet) #desk :is(#score,#seekBar,#drumline,.voiceKey,#now),body:not(.sheet) #desk .row:has(#page){display:none}
+body:not(.sheet) #desk main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(360px,1fr);max-width:1550px}
+#desk #score,#desk #score .guitarTab{background:white;--paper:white;--green:#12634c;color:#121212}
+#desk #score .guitarTab{padding:8px 10px;border:none}
+#desk #score .tabKey{fill:white}
+#desk #score .playingNote .tabKey{fill:#12634c}
+#desk #drumline{--green:#12634c}
+#desk #rules{max-height:68vh}
+#desk #settings{margin-bottom:10px}
+#desk .row:has(#song:only-child){display:none}
+#desk #transport{margin-bottom:12px}
+#desk [hidden],#rack [hidden]{display:none!important}
+@media(max-width:1160px){body:not(.sheet) #desk main{display:flex;flex-direction:column}#desk main>*{width:100%}#desk aside{order:-1}}
+
+
+#rackModes{display:flex;gap:8px;align-items:center;border-bottom:1px solid #ffffff1c;padding-bottom:14px;margin-bottom:16px}
+#rackModes button{padding:6px 16px;border:0;font-size:13px;color:#c5bbb0;background:none}
+#rackModes button[aria-pressed=true]{color:#ffd591;background:#daa96022}
+#pageTitle{font:600 17px "Microsoft YaHei UI";margin-right:12px}
+#rack #sourceInfo{margin-bottom:14px}
+#rack #ghostInfo{color:#c9b59d}
+#desk #rules .raw{display:none}
+#desk #rules .lane:not(.pairGrid) span{font-size:0}
+#desk #rules .lane:not(.pairGrid) span:after{content:'♪';font-size:14px}
+#desk #rules .lane:not(.pairGrid) span.R:after{content:'𝄽'}
+#desk #rules .pairGrid button[aria-pressed=true]{background:#d8b37e;color:#12100f}
+#desk #rules .pairGrid button[aria-pressed=false]{color:#c8c0b5}
+#rack #effects label:first-child{margin-top:5px}
+#desk #score:has(.guitarTab){display:flex;flex-direction:column}
+#desk #score .pianoScore{order:-1}
+#desk #score .guitarTab{margin:0}
+#desk #score .guitarTab svg{width:50%;display:inline-block}
+#desk #score .guitarTab .gripInfo{margin-top:5px}
+@media(max-width:1050px){#desk #score .guitarTab svg{width:100%}}
+
+#touchTech>label:not(.intensity){justify-content:space-between;gap:20px;margin:14px 0}
+#touchTech input[type=number]{color:#efd8b4;width:112px;border-color:#ffffff26}
+#rack #ghostLevel{max-width:190px}
+#rail #song{flex-shrink:1}
+#rail #songControls{min-width:0}
+#rail #actions{flex-shrink:0}
+#desk #rules .stylePanel,#desk #rules .fv{color:#e6d9c5}
+#desk #rules .lane:not(.pairGrid) span:after{font-family:"Segoe UI Symbol",sans-serif}

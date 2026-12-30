@@ -1,0 +1,12 @@
+Salamander Grand Piano V3 by Alexander Holm
+Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+https://creativecommons.org/licenses/by/3.0/
+https://creativecommons.org/licenses/by/3.0/legalcode
+Original recordings and instrument information:
+https://archive.org/details/SalamanderGrandPianoV3
+https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html#SalamanderGrandPiano
+MP3 distribution used: Tone Piano (tambien/Piano), https://github.com/tambien/Piano/tree/master/audio
+Jazz Cat changes: decoded stereo PCM, onset trimming, filters, early reflections,
+shortened tails, release level adjustment and repacking. The adapted samples
+in C5.bytes are available under the same CC BY 3.0 license.
+No endorsement by the original author is implied.

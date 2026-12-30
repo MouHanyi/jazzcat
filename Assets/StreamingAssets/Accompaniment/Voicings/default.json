@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "intensity": 100,
+  "settings": [
+    {"key": "LH-lower-limit", "value": 46},
+    {"key": "RH-lower-limit", "value": 60},
+    {"key": "LH-upper-limit", "value": 55},
+    {"key": "RH-upper-limit", "value": 81},
+    {"key": "LH-spread", "value": 9},
+    {"key": "RH-spread", "value": 9},
+    {"key": "LH-min-notes", "value": 1},
+    {"key": "LH-max-notes", "value": 2},
+    {"key": "RH-min-notes", "value": 1},
+    {"key": "RH-max-notes", "value": 4},
+    {"key": "pref-motion", "value": 0},
+    {"key": "pref-motion-range", "value": 3},
+    {"key": "prev-voicing-multiplier", "value": 40},
+    {"key": "half-step-multiplier", "value": 30},
+    {"key": "full-step-multiplier", "value": 20},
+    {"key": "LH-color-priority", "value": 0},
+    {"key": "RH-color-priority", "value": 0},
+    {"key": "max-priority", "value": 6},
+    {"key": "priority-multiplier", "value": 6},
+    {"key": "repeat-multiplier", "value": 3},
+    {"key": "half-step-reducer", "value": 0},
+    {"key": "full-step-reducer", "value": 7},
+    {"key": "invert-9th", "value": 1},
+    {"key": "voice-all", "value": 0},
+    {"key": "left-min-interval", "value": 0},
+    {"key": "right-min-interval", "value": 0},
+    {"key": "rootless", "value": 1}
+  ]
+}

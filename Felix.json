@@ -1,0 +1,6 @@
+{
+  "files": {
+    "Performance.json": "{\n  \"version\": 2,\n  \"pianoPedal\": \"chord\",\n  \"vibesPedal\": \"off\",\n  \"melodyIntensity\": 100,\n  \"vibesDynamics\": 100,\n  \"melodySwing\": 100,\n  \"melodySyncopation\": 2,\n  \"melodyGrace\": 109,\n  \"melodyGhost\": 101,\n  \"pianoReverb\": 32,\n  \"drumReverb\": 39,\n  \"drumLevels\": [\n    100,\n    178,\n    100,\n    146,\n    90,\n    100,\n    100,\n    138,\n    162,\n    172,\n    167\n  ]\n}\n"
+  },
+  "state": {}
+}
