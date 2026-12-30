@@ -1199,15 +1199,22 @@ public sealed partial class Arrangement
             int bar=(int)(e.at/4);
             int current=form[bar][(int)e.at%4];
             bool early=bar%2==0 && bar+1<BarCount && Math.Abs(e.hit.at-3.5)<.00001;
-            int id=early?form[bar+1][0]:current;
+            // Keep the ordinary A-bar pickup. Guitar substitutions are only
+            // eligible on beat 4 of B, before resolving into the next pair.
+            bool canSub=NylonComp
+                ? bar%2==1 && bar+1<BarCount && Math.Abs(e.at-(bar*4+3))<.00001
+                : early;
+            int target=early || canSub?form[bar+1][0]:current;
             bool sub=false;
-            if(early && UpperRoot(id)!=UpperRoot(current) && i+1<line.Count){
+            if(canSub && UpperRoot(target)!=UpperRoot(current) && i+1<line.Count){
                 double next=line[i+1].at;
                 int downbeat=(bar+1)*4;
                 bool resolves=next>=downbeat && next<Math.Min(downbeat+2,PhraseEnd(downbeat));
                 sub=resolves && harmony.NextDouble()<file.subChance/100.0;
             }
-            ids[i]=id;subs[i]=sub;anticipations[i]=early;
+            ids[i]=early || sub?target:current;
+            subs[i]=sub;
+            anticipations[i]=early || sub;
         }
         if(NylonComp){
             for(int i=0;i<line.Count;i++){

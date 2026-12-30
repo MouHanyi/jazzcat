@@ -139,6 +139,18 @@ public sealed partial class Arrangement
         }
         return options;
     }
+    // Score the sounding soprano across the entire substitution. A fixed
+    // capo cancels in both intervals. Keep a playable fallback for leaps.
+    static double SubLineCost(int before,int sub,int after)
+    {
+        int into=sub-before,away=after-sub;
+        int a=Math.Abs(into),b=Math.Abs(away);
+        double cost=110*(Math.Max(0,a-2)+Math.Max(0,b-2));
+        if(into*away<0)cost+=32+12*(a+b-2);
+        if(a==0)cost+=16;
+        if(b==0)cost+=26;
+        return cost+4*Math.Abs(a-1)+8*Math.Abs(b-1);
+    }
     void GuitarLine(StyleFile file,int first)
     {
         if(strums.Count==0)return;
@@ -153,6 +165,8 @@ public sealed partial class Arrangement
             for(int j=0;j<starts.Count;j++){
                 int start=starts[j],end=j+1<starts.Count?starts[j+1]:strums.Count;
                 int firstBar=(int)(strums[start].at/4),lastBar=(int)(strums[end-1].at/4);
+                bool substitution=strums[start].sub;
+                bool resolving=j>0 && strums[starts[j-1]].sub;
                 var next=new List<GripPath>();
                 foreach(var candidate in GuitarOptions(strums[start],capo)){
                     double local=candidate.cost+rng.NextDouble()*7;
@@ -165,15 +179,22 @@ public sealed partial class Arrangement
                     // Keep both a fresh and a held path to the same fingering.
                     // Count the anticipated 4& in its actual bar.
                     GripPath fresh=null,held=null;
+                    // At the substitute, retain each incoming top until we
+                    // know the resolution, even for an identical grip.
+                    var entries=substitution?new Dictionary<(int,int),GripPath>():null;
                     foreach(var old in prev){
                         int since=old.grip.high==candidate.grip.high?old.topBar:firstBar;
                         double cost=old.cost+Move(old.grip,candidate.grip)+local;
+                        if(resolving && old.prev!=null)
+                            cost+=SubLineCost(old.prev.grip.high,old.grip.high,candidate.grip.high);
                         if(lastBar-since>=2)cost+=90;
                         var bestAge=since==lastBar?fresh:held;
+                        if(substitution)entries.TryGetValue((old.grip.high,since),out bestAge);
                         if(bestAge!=null && bestAge.cost<=cost)continue;
                         if(bestAge==null){
                             bestAge=new GripPath{grip=candidate.grip,label=candidate.label};
-                            if(since==lastBar)fresh=bestAge;else held=bestAge;
+                            if(substitution)entries[(old.grip.high,since)]=bestAge;
+                            else if(since==lastBar)fresh=bestAge;else held=bestAge;
                             next.Add(bestAge);
                         }
                         bestAge.cost=cost;

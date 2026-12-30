@@ -5,7 +5,7 @@ static class Desktop {
     public static void Run(string origin){
         ApplicationConfiguration.Initialize();
         using var window=new Form {
-            Text="JazzCat Studio   ·   0.2.1", MinimumSize=new Size(980,660),
+            Text="JazzCat Studio   ·   0.2.2", MinimumSize=new Size(980,660),
             Size=new Size(1480,940), StartPosition=FormStartPosition.CenterScreen,
             BackColor=Color.FromArgb(9,8,10),Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath)
         };
@@ -46,3 +46,4 @@ static class Desktop {
         Application.Run(window);
     }
 }
+

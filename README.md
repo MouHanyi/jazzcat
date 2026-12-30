@@ -1,6 +1,6 @@
 # JazzCat
 
-Windows x64 爵士乐生成器 · Demo 0.2.1
+Windows x64 爵士乐生成器 · Demo 0.2.2
 
 完整解压到可写目录，双击 JazzCat.exe。需要 Windows 10/11 和 Microsoft Edge WebView2 Runtime。程序使用本机回环连接，无需启动游戏、安装开发工具或登录。保留整个文件夹。
 
@@ -28,3 +28,4 @@ TODO 商用前替换本机鼓组或核实再分发授权。
     dotnet publish -c Release -r win-x64 --self-contained true
 
 网页资源已随源码提供。修改三维展示代码后运行 npm ci 和 npm run build。测试接口通过 JazzCat.exe --test 启动，地址写入标准输出。
+

@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <DefineConstants>STUDIO_PREVIEW</DefineConstants>
     <NuGetAudit>false</NuGetAudit>
-    <Version>0.2.1</Version>
+    <Version>0.2.2</Version>
     <PublishSingleFile>true</PublishSingleFile>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
@@ -26,3 +26,4 @@
     </ItemGroup>
   </Target>
 </Project>
+

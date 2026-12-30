@@ -1,6 +1,10 @@
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 
+import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniformsLib.js'
+import {film} from './film.mjs'
+import {finish} from './finish.mjs'
+
 const canvas=document.querySelector('#scene canvas')
 const stage=new T.Scene(),camera=new T.PerspectiveCamera(32,1,.05,65)
 const context=canvas.getContext('webgl2',{antialias:true,powerPreference:'low-power'})
@@ -16,16 +20,19 @@ if(!context){
 const renderer=new T.WebGLRenderer({canvas,context,antialias:true,powerPreference:'low-power'})
 renderer.setPixelRatio(Math.min(devicePixelRatio,2))
 renderer.shadowMap.enabled=true
-renderer.shadowMap.type=T.PCFSoftShadowMap
+renderer.shadowMap.autoUpdate=false
+renderer.shadowMap.needsUpdate=true
+renderer.shadowMap.type=T.PCFShadowMap
 renderer.toneMapping=T.ACESFilmicToneMapping
-renderer.toneMappingExposure=1.3
+renderer.toneMappingExposure=1.145
 stage.background=new T.Color(0x0a0607)
 stage.fog=new T.FogExp2(0x140d11,.022)
+const guitarX=2.98
 const players=[
- ['piano','三角钢琴',-2.71,.26,4.05,.88],
+ ['piano','三角钢琴',-2.61,.26,4.05,.88],
  ['drums','爵士鼓组',0,-1.12,2.96,.06],
- ['bass','低音提琴',2.04,-.24,3.16,-.27],
- ['guitar','尼龙吉他',3.64,1.04,1.89,-.32]
+ ['bass','低音提琴',1.93,-.24,3.16,-.27],
+ ['guitar','尼龙吉他',guitarX,1.04,1.89,-.32]
 ]
 const mat=(color,metalness=0,roughness=.6)=>new T.MeshStandardMaterial({color,metalness,roughness})
 const gold=mat(0xb57d3e,.66,.31),black=mat(0x17161a,.3),oak=mat(0x572719)
@@ -49,9 +56,9 @@ function texture(w,h,paint){
 }
 const wood=texture(2048,2048,(c,w,h)=>{
  for(let y=0;y<h;y+=32){
-   c.fillStyle='#190f0d';c.fillRect(0,y,w,32)
+   c.fillStyle='#2b1a14';c.fillRect(0,y,w,32)
    for(let x=-rand()*580;x<w;x+=580){
-     c.fillStyle='hsl('+(20+5*rand())+' 37% '+(21+rand()*10)+'%)'
+     c.fillStyle='hsl('+(21+4*rand())+' 32% '+(19+rand()*5)+'%)'
      c.fillRect(x+1,y+1,578,30)
      for(let i=0;i<95;i++){
        c.fillStyle=rand()>.4?'#14070019':'#fcb07214'
@@ -61,7 +68,7 @@ const wood=texture(2048,2048,(c,w,h)=>{
  }
 })
 wood.wrapS=wood.wrapT=T.RepeatWrapping;wood.repeat.set(1.5,1)
-const floor=add(new T.PlaneGeometry(24,15),new T.MeshStandardMaterial({map:wood,roughness:.54}),0,-.01,0)
+const floor=add(new T.PlaneGeometry(24,15),new T.MeshStandardMaterial({map:wood,roughness:.91,envMapIntensity:.22}),0,-.01,0)
 floor.rotation.x=-Math.PI/2
 // Folded velvet cyclorama
 const drape=new T.PlaneGeometry(29,10,620,34),pos=drape.attributes.position
@@ -70,7 +77,7 @@ for(let i=0;i<pos.count;i++){
  pos.setZ(i,.146*Math.sin(s*11)+.056*Math.sin(s*22+.6)+.043*Math.cos(s*5)+.017*x*x)
 }
 drape.computeVertexNormals()
-add(drape,mat(0x581620,0,.96),0,4.86,-4.0)
+add(drape,mat(0x451723,0,.96),0,4.86,-4.0)
 for(let i=-1;i<=1;i+=2){
  for(let j=0;j<5;j++)cylinder(.18,8,j%2?black:gold,i*(5.85+j*.32),3.94,-2+j*.72)
 }
@@ -96,42 +103,39 @@ function halo(x,y,z,size,color,opacity){
  const sprite=new T.Sprite(new T.SpriteMaterial({map:glow,color,opacity,transparent:true,depthWrite:false,blending:T.AdditiveBlending}))
  sprite.position.set(x,y,z);sprite.scale.setScalar(size);stage.add(sprite)
 }
-// Studio strip lights reflected in lacquer and metal.
-const studioMap=texture(1024,512,(c,w,h)=>{
-  c.fillStyle='#252128';c.fillRect(0,0,w,h)
-  for(const [x,y,a,b,color] of [[0,94,1024,10,'#988876'],[34,135,140,102,'#ffedcb'],[192,135,7,102,'#efdbbc'],[310,205,230,24,'#dfd9cf'],[586,124,64,185,'#fff4e1'],[660,124,18,185,'#ebd8bc'],[792,150,170,84,'#dee5ff'],[0,320,1024,58,'#715039']]){
-    c.fillStyle=color;c.fillRect(x,y,a,b)
-  }
-})
-studioMap.mapping=T.EquirectangularReflectionMapping
-stage.environment=studioMap
-stage.environmentIntensity=.48
-const ambient=new T.HemisphereLight(0xffecd3,0xffccab,.98)
-stage.add(ambient)
-const rim=new T.DirectionalLight(0xa8cbff,1.55)
-rim.position.set(-4,4,-5);stage.add(rim)
-function spot(x,y,z,tx,ty,tz,color,intensity,angle,shadow=false){
- const light=new T.SpotLight(color,intensity,16,angle,.72,2)
- light.position.set(x,y,z);light.target.position.set(tx,ty,tz);stage.add(light,light.target)
- if(shadow){
-   light.castShadow=true;light.shadow.mapSize.set(1024,1024)
-   light.shadow.normalBias=.008;light.shadow.bias=-.00025
- }
- return light
+// Local softboxes supply broad highlights without ambient or environment light.
+RectAreaLightUniformsLib.init()
+function panel(scene,from,to,w,h,power,color=0xfff3e5){
+ const light=new T.RectAreaLight(color,power,w,h)
+ light.position.set(...from)
+ light.lookAt(...to)
+ scene.add(light)
 }
-for(let i=-3;i<=3;i++)spot(i*1.8,.12,-2.86,i*1.8,2.8,-4,0xff7041,20,.58)
-spot(-4,5.6,2.4,-2.7,0,.4,0xffe2b7,180,.52,true)
-spot(.7,5.5,1,0,0,-1.18,0xffdda5,166,.54,true)
-spot(3.95,5.14,2.9,2.52,.25,.1,0xffd89e,175,.58,true)
-for(const x of [-4.55,-2.82,2.82,4.55]){
+panel(stage,[-6.9,5.1,-2.3],[-2.8,1.6,0],2.4,.48,4.2)
+panel(stage,[.2,4.4,-3.1],[0,.9,0],4.8,1.25,4.2)
+panel(stage,[.6,2.6,5.8],[.2,1,0],5.4,2.4,4.6)
+function softSpot(x,z,tx,tz,power,angle){
+ const lamp=new T.SpotLight(0xffeed9,power,15,angle,.94,2)
+ lamp.position.set(x,5.8,z)
+ lamp.target.position.set(tx,.7,tz)
+ lamp.castShadow=true
+ lamp.shadow.mapSize.set(1024,1024)
+ lamp.shadow.radius=4.5
+ lamp.shadow.normalBias=.008
+ lamp.shadow.bias=-.00025
+ stage.add(lamp,lamp.target)
+}
+softSpot(-3.8,3.1,-1.65,-.4,212,.87)
+softSpot(3.7,3.4,1.94,-.18,196,.84)
+for(const x of [-3.62,3.62]){
  const y=3.41,z=-2.4
  cylinder(.012,3,black,x,y+1.65,z)
  cylinder(.15,.25,black,x,y+.06,z)
  cylinder(.155,.03,gold,x,y-.06,z)
- add(new T.SphereGeometry(.099),new T.MeshBasicMaterial({color:0xffdfa2}),x,y-.11,z)
- halo(x,y-.16,z+.08,1.52,0xffb764,.54)
+ add(new T.SphereGeometry(.099),new T.MeshBasicMaterial({color:0xffeed0}),x,y-.11,z)
+ halo(x,y-.16,z+.08,1.32,0xffce99,.13)
 }
-const shadow=new T.MeshBasicMaterial({map:glow,color:0x050202,transparent:true,opacity:.94,depthWrite:false})
+const shadow=new T.MeshBasicMaterial({map:glow,color:0x050202,transparent:true,opacity:.62,depthWrite:false})
 const loader=new GLTFLoader(),items=[],ray=new T.Raycaster()
 let over
 $('inspector').addEventListener('close',()=>select(null))
@@ -142,7 +146,7 @@ function select(item){
   const on=it===over
   for(const m of it.materials){
     m.emissive.copy(m.userData.base)
-    if(on)m.emissive.add(new T.Color(.125,.056,.011))
+    if(on)m.emissive.add(new T.Color(.073,.034,.009))
   }
   it.pool.visible=on
   it.btn.classList.toggle('lit',on)
@@ -151,21 +155,22 @@ function select(item){
  paint()
 }
 const project=v=>{v.project(camera);return [(1+v.x)*canvas.clientWidth/2,(1-v.y)*canvas.clientHeight/2]}
+const expose=film(renderer,stage,camera)
 function paint(){
- renderer.render(stage,camera)
+ expose()
  for(const item of items){
    const [x,y]=project(item.base.clone())
    item.btn.style.left=x+'px';item.btn.style.top=y+'px'
  }
  const [x,y]=project(new T.Vector3(0,3.19,-3.66))
- $('sign').style.left=x+'px';$('sign').style.top=y+'px'
+ $('sign').style.left=x+'px';$('sign').style.top=Math.max(y,88+$('sign').offsetHeight*.56)+'px'
 }
 function resize(){
  const w=canvas.clientWidth,h=canvas.clientHeight
  if(!w||!h)return
  renderer.setSize(w,h,false)
  camera.aspect=w/h
- const dist=Math.max(10.7,18.1/camera.aspect)
+ const dist=Math.max(9.95,16.7/camera.aspect)
  camera.position.set(0,1.54+dist*.265,dist)
  camera.lookAt(0,1.44,0)
  camera.updateProjectionMatrix()
@@ -195,13 +200,14 @@ for(const [id,name,x,z,size,angle] of players){
       for(const m of [o.material].flat()){
         if(!m.emissive)continue
         m.userData.base=m.emissive.clone()
-        if(m.map)m.map.anisotropy=4
+        if(!materials.has(m))finish(id,m)
         materials.add(m)
       }
    })
    stage.add(group)
+   renderer.shadowMap.needsUpdate=true
    const w=id==='piano'?3.55:id==='drums'?3.2:1.5
-   for(const [mat,y] of [[shadow,.009],[new T.MeshBasicMaterial({map:glow,color:0xffba68,opacity:.6,transparent:true,blending:T.AdditiveBlending,depthWrite:false}),.011]]){
+   for(const [mat,y] of [[shadow,.009],[new T.MeshBasicMaterial({map:glow,color:0xffba68,opacity:.26,transparent:true,blending:T.AdditiveBlending,depthWrite:false}),.011]]){
      const pool=add(new T.PlaneGeometry(w,w*.76),mat,x,y,z)
      pool.rotation.x=-Math.PI/2
      if(mat!==shadow){
@@ -222,9 +228,9 @@ for(const [id,name,x,z,size,angle] of players){
 }
 // Guitar stand
 for(const dir of [-1,1]){
- const leg=cylinder(.021,.77,black,3.64+.21*dir,.31,1.02)
+ const leg=cylinder(.021,.77,black,guitarX+.21*dir,.31,1.02)
  leg.rotation.z=dir*.62
- cylinder(.04,.12,gold,3.64+.33*dir,.07,1.02)
+ cylinder(.04,.12,gold,guitarX+.33*dir,.07,1.02)
 }
 function hit(e){
  const rect=canvas.getBoundingClientRect()
@@ -244,8 +250,7 @@ canvas.onclick=e=>{const item=hit(e);if(item)showPart(item.id)}
 
 // A separate turntable shares geometry and textures with the stage.
 const viewer=$('model').querySelector('canvas'),detail=new T.Scene()
-detail.environment=studioMap
-detail.environmentIntensity=.85
+
 const lens=new T.PerspectiveCamera(32,1,.05,60),pivot=new T.Group()
 let display,frame,drag,last,hold=0,closeup=false,magnification=1
 const zoom=document.createElement('button')
@@ -262,12 +267,10 @@ function viewKeys(on){
   fit()
 }
 zoom.onclick=()=>viewKeys(!closeup)
-detail.add(pivot,new T.HemisphereLight(0xffedd9,0xa9998d,1.45))
-for(const [x,y,z,color,power] of [[2,4,3,0xffe4bd,2.7],[-4,3,-3,0xffbb76,4],[-2,1,2,0xb4d5ff,1]]){
-  const light=new T.DirectionalLight(color,power)
-  light.position.set(x,y,z)
-  detail.add(light)
-}
+detail.add(pivot)
+panel(detail,[1.6,2.5,2.1],[0,0,0],2.4,1.6,11)
+panel(detail,[-2.5,.8,1.4],[0,0,0],1.3,3,6,0xfffaf4)
+panel(detail,[-1.1,2.6,-2.4],[0,0,0],3.1,1.3,4)
 function fit(){
   const w=viewer.clientWidth,h=viewer.clientHeight
   if(!display||!w||!h)return
@@ -300,7 +303,7 @@ window.addEventListener('inspect',({detail:id})=>{
     display=new T.WebGLRenderer({canvas:viewer,alpha:true,antialias:true})
     display.setPixelRatio(Math.min(devicePixelRatio,1.6))
     display.toneMapping=T.ACESFilmicToneMapping
-    display.toneMappingExposure=1.1
+    display.toneMappingExposure=1.04
   }
   magnification=1
   select(null)
