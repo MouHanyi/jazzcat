@@ -1,9 +1,10 @@
 {
-  "name": "jazzcat-studio",
+  "name": "ninelives",
   "private": true,
-  "version": "0.2.2",
+  "version": "0.2.3",
   "scripts": {
-    "build": "esbuild ui/stage.mjs --bundle --minify --outfile=stage.js"
+    "build": "esbuild ui/stage.mjs --bundle --minify --outfile=stage.js",
+    "models": "esbuild ui/instruments.mjs --bundle --outfile=Library/instruments.js"
   },
   "devDependencies": {
     "@breezystack/lamejs": "^1.2.7",

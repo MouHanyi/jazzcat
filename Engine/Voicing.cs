@@ -68,7 +68,7 @@ public sealed class Voicing
         public double cost;
     }
 
-    // Jazz Cat uses deterministic cost minimization, with a separate
+    // ninelives uses deterministic cost minimization, with a separate
     // candidate set for each hand and each chord in the active style.
     List<Option> Options(int id,int[] c)
     {

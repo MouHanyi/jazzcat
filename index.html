@@ -1,17 +1,63 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><title>JazzCat Studio · 爵士乐生成器</title>
+<link rel="icon" href="/NineLives.ico" type="image/x-icon"><title>ninelives · 爵士乐生成器</title>
 <link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="club.css">
-<div id="club">
-  <div id="scene"><canvas aria-label="爵士舞台"></canvas><div id="hotspots"></div>
-    <div id="sign" aria-hidden="true">JazzCat</div><div id="tooltip" hidden></div></div>
-  <div id="rail"><div id="brand"></div><div id="songControls"></div>
-  <div id="actions"><select id="profile" aria-label="预设" disabled><option>default</option><option>Felix</option></select><button id="sheet">总谱</button><button id="work">高级</button></div></div>
-  <div id="transportHome"><button id="repeat" aria-label="循环播放" title="循环播放 · 每轮重新抽取" aria-pressed="false">↻</button></div><div id="notice" role="status" hidden></div>
+<body class="idle">
+<div id="opening" role="img" aria-label="Nine Lives Jazz Club">
+  <svg viewBox="0 0 1536 900" aria-hidden="true">
+    <defs>
+      <!-- The sleeping cat's back and the final S share one tube. -->
+      <path id="sleepingCat" d="M337 313 Q311 277 334 225 Q339 216 329 156 Q326 131 346 144 L393 180 Q404 188 418 181 Q441 171 483 176 Q493 176 499 164 L526 117 Q539 91 551 126 L571 186 C591 257 665 265 811 220 C1013 157 1197 118 1350 280 C1400 332 1414 394 1356 386 C1314 380 1264 385 1264 419 C1264 470 1389 435 1391 507 C1392 550 1317 566 1265 530 M391 276 Q419 294 434 270 M499 257 Q527 270 541 244 M487 350 C428 371 407 297 512 302 Q558 303 626 320"/>
+      <path id="nine" d="M137 543 V397 Q137 380 148 397 L244 536 Q256 554 256 534 V385 M327 385 V543 M395 543 V397 Q395 380 406 397 L502 536 Q514 554 514 534 V385 M677 385 H597 Q585 385 585 397 V531 Q585 543 597 543 H677 M585 462 H667"/>
+      <path id="live" d="M786 385 V531 Q786 543 798 543 H871 M914 385 V543 M975 385 L1027 534 Q1034 553 1041 534 L1093 385 M1223 385 H1143 Q1131 385 1131 397 V531 Q1131 543 1143 543 H1223 M1131 462 H1213"/>
+      <path id="jazzClub" d="M383 653 Q387 663 399 663 Q412 663 412 650 V618 M470 663 L487 620 Q489 616 491 620 L508 663 M477 649 H501 M563 618 H594 L563 663 H594 M649 618 H680 L649 663 H680 M853 625 C839 607 817 618 817 641 C817 662 839 673 853 656 M914 618 V663 H941 M995 618 V647 C995 669 1026 669 1026 647 V618 M1087 663 V618 H1104 C1123 618 1122 639 1104 639 H1087 M1104 639 C1125 639 1125 663 1104 663 H1087" stroke-width="5"/>
+      <g id="tubes" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="#ff792c"><use href="#sleepingCat"/><use href="#nine"/></g>
+        <use href="#live" stroke="#0bffdc"/>
+        <use href="#jazzClub" stroke="#ffd09c"/>
+      </g>
+    </defs>
+    <g transform="translate(0 60)">
+      <use href="#tubes" stroke-width="29" class="neon-spill"/>
+      <use href="#tubes" stroke-width="15" class="neon-glow"/>
+      <use href="#tubes" stroke-width="10"/>
+      <g fill="none" stroke="#fff0c6" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round">
+        <use href="#sleepingCat"/><use href="#nine"/>
+        <use href="#live" stroke="#d8fffa"/>
+        <use href="#jazzClub" stroke="#fff5de"/>
+      </g>
+    </g>
+  </svg>
 </div>
-<div id="desk" inert><header><button id="backStage">‹ 舞台</button><svg width="42" height="34" viewBox="0 0 21 17" fill="#ffb769"><path d="M1 1h3v2h2v2h9V3h2V1h3v13h-2v2H3v-2H1z"/><path fill="#19312e" d="M5 8h2v3H5zm9 0h2v3h-2zm-5 3h3v2H9z"/></svg>
-<strong>JazzCat <i>Studio</i></strong><strong id="pageTitle"></strong><div id="brushAB">
+<div id="club" inert>
+  <div id="scene"><canvas aria-label="爵士舞台"></canvas><div id="hotspots"></div>
+    <img id="sign" src="/NineLives.ico" alt=""><div id="tooltip" hidden></div></div>
+  <div id="rail">
+    <div id="brand">
+      <img src="/NineLives.ico" width="40" height="40" alt="">
+      <strong>ninelives</strong>
+    </div>
+    <div id="songControls"></div>
+    <div id="actions">
+      <label id="presetName">预设<select id="profile" aria-label="预设" disabled><option>default</option><option>Felix</option></select></label>
+      <button id="sheet"><svg viewBox="0 0 24 24"><path d="M4 4v16m16-16v16M2 7h20M2 12h20M2 17h20M14 6v9"/><ellipse cx="11" cy="15.5" rx="3" ry="2" fill="currentColor"/></svg>总谱</button>
+      <button id="work"><svg viewBox="0 0 24 24"><path d="M5 3v9m0 5v4m7-18v4m0 5v9m7-18v9m0 5v4"/><circle cx="5" cy="14.5" r="2.3"/><circle cx="12" cy="9.5" r="2.3"/><circle cx="19" cy="14.5" r="2.3"/></svg>高级</button>
+    </div>
+  </div>
+  <div id="playerBar">
+    <div id="track">
+      <div id="trackSelect"></div>
+      <div id="timeline"><time id="elapsed">0:00</time><input id="previewSeek" type="range" aria-label="播放位置，松开起播" min="0" max="128" step="0.25" value="0" disabled><time id="length">–:––</time></div>
+    </div>
+    <div id="transportHome">
+      <button id="repeat" aria-label="循环播放" title="循环播放 · 每轮重新抽取" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m16 2 4 4-4 4M20 6H7a4 4 0 0 0-4 4v2m5 10-4-4 4-4m-4 4h13a4 4 0 0 0 4-4v-2"/></svg></button>
+    </div>
+    <div id="speed"><button type="button" aria-label="减慢一拍" data-delta="-1">−</button><button type="button" aria-label="加快一拍" data-delta="1">+</button></div>
+  </div>
+  <div id="notice" role="status" hidden></div>
+</div>
+<div id="desk" inert><header><button id="backStage">‹ 舞台</button><strong id="pageTitle"></strong><div id="brushAB">
 <div id="drumMode" role="group" aria-label="鼓组演奏方式" hidden>
 <button type="button" data-mode="Ride" aria-pressed="true">Ride</button>
 <button type="button" data-mode="Brush" aria-pressed="false">Brush</button>
@@ -25,7 +71,7 @@
 <div id="walkWave" hidden></div>
 </section>
 <aside><article>
-<div class="row" id="transport"><button id="play" disabled>Play</button><label title="每轮重抽伴奏、倚音和鬼音，保留主题和混音，接一小节鼓过门。进入末小节前取消勾选，本轮自然结束。"><input id="loopSong" type="checkbox"> 整曲循环 · 每轮重抽</label><button id="roll">重新抽取</button><button id="exportMp3" disabled title="导出一遍完整演奏，含延音和吊镲渐强，保留音量和独听">导出 MP3</button><small id="take"></small></div>
+<div class="row" id="transport"><button id="play" disabled>Play</button><label title="每轮重抽伴奏、倚音和鬼音，保留主题和混音，接一小节鼓过门。进入末小节前取消勾选，本轮自然结束。"><input id="loopSong" type="checkbox"> 整曲循环 · 每轮重抽</label><button id="roll" aria-label="重新抽取" title="重新抽取"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-4-4 4 4-4 4m0-20 4 4-4 4m4-4h-3c-2 0-3.5 1-5 3M3 18h2q3 0 5-3"/></svg>重新抽取</button><button id="exportMp3" disabled title="导出一遍完整演奏，含延音和吊镲渐强，保留音量和独听"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出 MP3</button><small id="take"></small></div>
 <div id="exportStatus" role="status"></div><a href="/CREDITS.md" target="_blank">模型及音源署名 ↗</a>
 <fieldset id="seekBar" disabled>
 <input type="range" aria-label="拖动定位，松开播放" id="seekRange" min="0" max="128" step="0.25" value="0">
@@ -36,7 +82,7 @@
 <small>拖动松开或点谱上音符起播</small>
 </div>
 </fieldset>
-<div class="row"><select id="song" aria-label="曲目"><option value="0">Autumn Leaves</option><option value="1">All The Things You Are</option><option value="2">Fly Me to the Moon</option><option value="3">The Girl from Ipanema</option><option value="4">Blue Bossa</option></select><label><input id="tempo" type="number" min="60" max="220" step="1" style="width:75px;padding:5px 8px"> BPM</label>
+<div class="row"><select id="song" aria-label="曲目"><option value="0">Autumn Leaves</option><option value="1">All The Things You Are</option><option value="2">Fly Me to the Moon</option><option value="3">The Girl from Ipanema</option><option value="4">Blue Bossa</option></select><label><input id="tempo" aria-label="速度 BPM" type="number" min="60" max="220" step="1" > BPM</label>
 <select id="tone" aria-label="和弦试听音色">
 <option value="nylon" hidden>FreePats · 尼龙弦木吉他</option>
 <option value="grand">Salamander · C5 三角钢琴</option>
@@ -59,7 +105,8 @@
 <div id="arpStrip" hidden><label for="arpLevel">钢琴和弦 · C5</label><output id="arpValue" for="arpLevel">100%</output><input type="range" id="arpLevel" min="0" max="150" step="1" value="100"></div>
 <div><label for="drumsLevel">鼓组</label><output id="drumsValue" for="drumsLevel">100%</output><input type="range" id="drumsLevel" min="0" max="150" step="1" value="100"></div>
 </div></div>
-<details id="drumPanel" open><summary>鼓件音量 · 保存至本机</summary>
+<details id="drumPanel" open><summary>采样音量 · 保存至本机</summary>
+<small>高音通鼓 10″　中音通鼓 12″　落地通鼓 14″</small>
 <div id="drumLevels"></div><button id="resetDrumLevels" type="button">鼓件恢复 100%</button></details>
 <details id="performancePanel"><summary>演奏规则 · 钢琴与鼓组混响、踏板、旋律力度</summary><div id="performance"></div></details>
 <div id="ghostPanel" hidden>
@@ -70,7 +117,7 @@
 <div id="message" role="status">正在载入乐队…</div>
 </aside></main>
 </div>
-<dialog id="inspector" aria-labelledby="partName"><div class="split"><div id="model"><canvas aria-label="拖动旋转乐器"></canvas><span>拖动旋转 · 滚轮缩放</span></div><div id="rack"><div class="rackHead"><div><span id="partTag"></span><h2 id="partName"></h2></div><button id="leave" aria-label="关闭">×</button></div>
+<dialog id="inspector" aria-labelledby="partName"><div class="split"><div id="model"><canvas aria-label="拖动旋转乐器"></canvas><span>拖动旋转　/　滚轮缩放</span></div><div id="rack"><div class="rackHead"><div><span id="partTag"></span><h2 id="partName"></h2></div><button id="leave" aria-label="关闭">×</button></div>
 <div id="sourceInfo"></div><div id="rackModes"><button id="techPage" aria-pressed="true">演奏</button><button id="fxPage" aria-pressed="false">混音与 EQ</button><small id="savedHint"></small></div><div id="scrollRack"><div id="tech"></div><div id="effects" hidden></div></div>
 <div class="rackFoot"><button id="zero">重置混音</button><button id="deep">高级　→</button></div></div></div></dialog>
 <script src="vendor/abcjs-basic-min.js"></script><script src="audio.js"></script><script src="music.js"></script><script src="studio.js"></script><script src="console.js"></script><script src="stage.js"></script></html>

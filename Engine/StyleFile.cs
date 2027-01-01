@@ -4,7 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Text.RegularExpressions;
 
-// Jazz Cat accompaniment schema and event compiler.
+// ninelives accompaniment schema and event compiler.
 public sealed class StyleFile
 {
     public struct Hit

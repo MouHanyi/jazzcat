@@ -80,16 +80,49 @@ function desk(show,part,sheet=false){
     window.scrollTo(0,0)
     $('backStage').focus()
   }else{
-    $('transportHome').prepend($('play'))
-    $('songControls').append($('styleButtons'),$('song'),$('tempo').parentElement)
-    $('actions').prepend($('roll'),$('exportMp3'))
+    homeControls()
     $('work').focus()
   }
 }
-$('brand').append(document.querySelector('header svg'),document.querySelector('header strong'))
-$('songControls').append($('styleButtons'),$('song'),$('tempo').parentElement)
-$('transportHome').prepend($('play'))
-$('actions').prepend($('roll'),$('exportMp3'))
+function homeControls(){
+  $('songControls').append($('styleButtons'))
+  $('trackSelect').append($('song'))
+  $('speed').lastElementChild.before($('tempo').parentElement)
+  $('transportHome').prepend($('roll'),$('play'))
+  $('actions').append($('exportMp3'))
+}
+homeControls()
+for(const button of $('speed').querySelectorAll('button')){
+  button.onclick=()=>{
+    const input=$('tempo'),before=input.value
+    input.stepUp(+button.dataset.delta)
+    if(input.value!==before)input.dispatchEvent(new Event('change',{bubbles:true}))
+  }
+}
+const previewSeek=$('previewSeek')
+function showProgress(){
+  const range=$('seekRange')
+  const seconds=b=>Math.max(0,Math.floor(b*beatSeconds))
+  const timestamp=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+  const atStart=!timer&&!draggingSeek&&+range.value===0
+  const value=atStart?+range.min:+range.value,span=+range.max- +range.min
+  previewSeek.min=range.min
+  previewSeek.max=range.max
+  previewSeek.value=value
+  previewSeek.disabled=$('seekBar').disabled
+  previewSeek.style.setProperty('--progress',(value- +range.min)*100/span+'%')
+  $('elapsed').textContent=timestamp(seconds(value- +range.min))
+  $('length').textContent=timestamp(seconds(span+.25))
+}
+for(const name of ['input','change','pointercancel']){
+  previewSeek.addEventListener(name,()=>{
+    const original=$('seekRange')
+    original.value=previewSeek.value
+    original.dispatchEvent(new Event(name))
+    showProgress()
+  })
+}
+new MutationObserver(()=>{previewSeek.disabled=$('seekBar').disabled}).observe($('seekBar'),{attributes:true,attributeFilter:['disabled']})
 $('sheet').onclick=()=>desk(true,null,true)
 $('work').onclick=()=>desk(true)
 $('backStage').onclick=()=>desk(false)
@@ -127,7 +160,7 @@ function showPart(id){
     $('scrollRack').scrollTop=0
   }
   mountTech(id)
-  $('partTag').textContent=({piano:'GRAND PIANO',bass:'DOUBLE BASS',drums:'DRUM KIT',guitar:'ACOUSTIC GUITAR'})[id]
+  $('partTag').textContent=({piano:'Grand Piano',bass:'Double Bass',drums:'Drum Kit',guitar:'Classical Guitar'})[id]
   $('partName').textContent=names[id]
   const pianoTone=$('tone').value==='synth'?'Salamander C5 · 旋律 / 合成钢琴伴奏':'Salamander C5 · 旋律'+(nylon?'':'与伴奏')
   $('sourceInfo').textContent=({piano:pianoTone,bass:$('bassName').textContent+' · 拨弦',guitar:nylon?'FreePats · Nylon':'当前由钢琴伴奏',drums:(data.kitNames.length?'HQ Jazz Kit · '+data.kitNames.length+' 个本地采样':'合成鼓组')+' / Brush Kit'})[id]
@@ -177,6 +210,9 @@ function updatePlay(){
   play.classList.toggle('running',play.textContent!=='Play')
   audition.textContent=play.textContent==='Play'?'▶ 试听':'■ 停止'
   audition.disabled=play.disabled
+  play.classList.toggle('loading',play.textContent==='Loading…')
+  play.setAttribute('aria-label',play.textContent==='Play'?'播放':play.textContent==='Stop'?'停止':'载入中，点击取消')
+  play.title=play.getAttribute('aria-label')
 }
 updatePlay()
 new MutationObserver(updatePlay).observe($('play'),{childList:true,attributes:true,attributeFilter:['disabled']})
@@ -227,15 +263,60 @@ function markLoop(){$('repeat').setAttribute('aria-pressed',String($('loopSong')
 $('loopSong').addEventListener('change',markLoop)
 let idleTimer
 function reveal(){
+  if($('opening'))return
   clearTimeout(idleTimer)
   document.body.classList.remove('idle')
   idleTimer=setTimeout(()=>{
-    if(!$('inspector').open&&!document.body.classList.contains('editing'))document.body.classList.add('idle')
+    if(!$('inspector').open&&!document.body.classList.contains('editing')&&!document.querySelector('#club :focus-visible,#club input:focus'))document.body.classList.add('idle')
   },3500)
 }
-for(const name of ['pointermove','pointerdown','keydown','focusin'])window.addEventListener(name,reveal)
+for(const name of ['pointermove','pointerdown','keydown','focusin','focusout'])window.addEventListener(name,reveal)
 $('inspector').addEventListener('close',reveal)
-reveal()
+
+// Start behind the sign. Neither pointer movement nor the renderer's first
+// frame should unhide the controls before the empty stage has had a beat.
+function openClub(){
+  const sign=$('opening'),scene=$('scene')
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  let timer,observer
+  function finish(){
+    clearTimeout(timer)
+    observer?.disconnect()
+    window.removeEventListener('keydown',skip,true)
+    sign.remove()
+    $('club').inert=false
+    reveal()
+  }
+  function skip(e){
+    if(!['Escape','Enter','Space'].includes(e.code))return
+    e.preventDefault()
+    e.stopImmediatePropagation()
+    finish()
+  }
+  if(reduced.matches)return finish()
+  sign.addEventListener('click',finish,{once:true})
+  window.addEventListener('keydown',skip,true)
+
+  function fade(){
+    observer?.disconnect()
+    clearTimeout(timer)
+    const exit=sign.animate([{opacity:1},{opacity:0}],{duration:1050,easing:'ease-in-out',fill:'forwards'})
+    exit.onfinish=()=>{
+      if(sign.isConnected)timer=setTimeout(finish,550)
+    }
+  }
+  function checkStage(){
+    if(scene.matches('.loaded,.fallback'))fade()
+  }
+  timer=setTimeout(()=>{
+    observer=new MutationObserver(checkStage)
+    observer.observe(scene,{attributes:true,attributeFilter:['class']})
+    // A failed renderer should never trap the user on the title card.
+    timer=setTimeout(fade,8000)
+    checkStage()
+  },2200)
+}
+openClub()
 
 let profileId='default',presetReady=false,lastSaved='',saveTimer,writing=Promise.resolve()
 function mixSnapshot(){
@@ -313,7 +394,7 @@ $('profile').onchange=async e=>{
   finally{document.body.inert=false}
 }
 for(const name of ['input','change','click'])document.addEventListener(name,e=>{
-  if(e.target!==$('profile')&&e.target.closest('#tech,#effects,#desk,#rail,#transportHome,#zero'))queueSave()
+  if(e.target!==$('profile')&&e.target.closest('#tech,#effects,#desk,#rail,#playerBar,#zero'))queueSave()
 })
 window.addEventListener('beforeunload',e=>{
   if(presetReady&&signature()!==lastSaved){queueSave();e.preventDefault();e.returnValue=true}

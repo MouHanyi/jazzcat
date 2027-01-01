@@ -28,23 +28,32 @@ app.Use(async (ctx,next)=>{
     }
     await next();
 });
+app.MapGet("/NineLives.ico",()=>Results.File(Path.Combine(root,"NineLives.ico"),"image/x-icon"));
 foreach(var file in new[]{"index.html","patterns.html","stage.js","console.js","club.css","encoder.js","vendor/lame.js","CREDITS.md","studio.css","studio.js","music.js","audio.js","vendor/abcjs-basic-min.js"})
     app.MapGet("/"+(file=="index.html"?"":file),()=>Results.File(Path.Combine(web,file),
         file.EndsWith("js")?"text/javascript":file.EndsWith(".md")?"text/plain; charset=utf-8":file.EndsWith("css")?"text/css":"text/html; charset=utf-8"));
 foreach(var name in new[]{"piano","bass","drums","guitar"})
     app.MapGet("/models/"+name+".glb",()=>Results.File(Path.Combine(root,"models",name+".glb"),"model/gltf-binary"));
 // TODO before commercial release: replace HQJazzKit or confirm licensing.
-var profileRoot=args.Contains("--test")?Path.Combine(root,"Library","TestProfiles"):
-    Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"JazzCat","Presets");
+var local=Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+var dataRoot=Path.Combine(local,"ninelives");
+var legacyRoot=Path.Combine(local,"JazzCat");
+var testing=args.Contains("--test");
+var profileRoot=testing?Path.Combine(root,"Library","TestProfiles"):Path.Combine(dataRoot,"Presets");
 Directory.CreateDirectory(profileRoot);
 string Profile(string id)=>id=="Felix"?"Felix":"default";
 string ProfilePath(string id)=>Path.Combine(profileRoot,Profile(id)+".json");
+// A new save always goes to ninelives. Leave older installations' files intact.
+string SavedPath(string path){
+    if(testing || File.Exists(path))return path;
+    return Path.Combine(legacyRoot,"Presets",Path.GetFileName(path));
+}
 string WalkPath(string id){
-    var target=Path.Combine(profileRoot,Profile(id)+"-walking.json");
+    var target=SavedPath(Path.Combine(profileRoot,Profile(id)+"-walking.json"));
     return File.Exists(target)?target:Path.Combine(assets,"Bass","walking.json");
 }
 string ReadProfile(string id){
-    var path=ProfilePath(id);
+    var path=SavedPath(ProfilePath(id));
     if(File.Exists(path))return File.ReadAllText(path);
     if(id=="Felix")return File.ReadAllText(Path.Combine(root,"Felix.json"));
     var perf=System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(paths["Performance.json"]));
@@ -98,7 +107,8 @@ app.MapPost("/walk-patterns",(WalkEdit edit)=>{
     }
 });
 // Optional local samples are never copied into the distributable.
-var localKit=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"JazzCat","HQJazzKit");
+var localKit=Path.Combine(dataRoot,"HQJazzKit");
+if(!Directory.Exists(localKit))localKit=Path.Combine(legacyRoot,"HQJazzKit");
 var kit=Directory.Exists(Path.Combine(root,"HQJazzKit"))?Path.Combine(root,"HQJazzKit"):localKit;
 var kitNames=Directory.Exists(kit)?Directory.GetFiles(kit,"*.wav")
     .Select(Path.GetFileNameWithoutExtension)
@@ -190,7 +200,7 @@ app.MapPost("/preview",(Request req)=>{
 });
 await app.StartAsync();
 url=app.Urls.Single();
-Console.WriteLine("Jazz Cat Studio  "+url+"  |  Ctrl+C to stop");
+Console.WriteLine("ninelives  "+url+"  |  Ctrl+C to stop");
 if(args.Contains("--test")){
     Console.WriteLine(url);
     await app.WaitForShutdownAsync();

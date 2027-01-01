@@ -1,4 +1,4 @@
-Jazz Cat | Studio Brushes
+ninelives | Studio Brushes
 CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
 Freesound HQ preview sources, filtered, cropped to individual articulations and level matched.
 Snare swishes and taps: Heigh-hoo, brushes_on_snare, phrase.aif

@@ -295,7 +295,7 @@ function render(){
   perf.melodyGrace??=0
   perf.melodyGhost??=0
   renderDrumLevels(perf)
-  if(perf.version!==2)throw Error('请重启 JazzCat.exe 加载新版踏板配置')
+  if(perf.version!==2)throw Error('请重启 ninelives.exe 加载新版踏板配置')
   function pedal(key,label){
     if(key==='pianoPedal' && data.chords[selected.chords].startsWith('swing'))
       return '<label class="pedal">伴奏踏板<select disabled><option>关闭（Swing）</option></select></label>'
@@ -358,7 +358,7 @@ function showRules(result){
         '<span class="'+(!j||(result.changes?.[i]?.includes(j)??(j===2&&b.length===2))?'anchor':'')+'">'+(cell.join('<br>')||'—')+'</span>'
       ).join('')+'</div>').join('')
     }
-    if(!result.bars)throw Error('请重新启动 Jazz Cat Studio 以试听全曲。')
+    if(!result.bars)throw Error('请重新启动 ninelives 以试听全曲。')
     document.querySelectorAll('.pattern').forEach((el,i)=>{
       const key=el.dataset.kit||tab
       if(el.dataset.index!=null)i=Number(el.dataset.index)
@@ -459,9 +459,9 @@ async function request(id,save,roll=false){
       return
     }
     if(!result.groups)
-      throw Error('请用 JazzCat.exe 重新启动新版 Studio。')
-    if(!result.drumRules)throw Error('请用 JazzCat.exe 重新启动新版 Studio，查看规则编号。')
-    if(result.resolved===undefined)throw Error('请从 JazzCat.exe 启动新版 Studio')
+      throw Error('请用 ninelives.exe 重新启动新版 Studio。')
+    if(!result.drumRules)throw Error('请用 ninelives.exe 重新启动新版 Studio，查看规则编号。')
+    if(result.resolved===undefined)throw Error('请从 ninelives.exe 启动新版 Studio')
     if(selected.walking&&!result.walking)throw Error('请重启 Studio 以使用 Walking 贝斯')
     events=prepareEvents(result)
     showVariation(events)
@@ -496,8 +496,8 @@ function applyWalkUpdate(){
 }
 async function init(){
   data=await(await fetch('/files')).json()
-  if(!data.files['Performance.json'])throw Error('请重启 JazzCat.exe 加载 JSON 规则')
-  if(data.auto===undefined)throw Error('请从 JazzCat.exe 启动新版 Studio')
+  if(!data.files['Performance.json'])throw Error('请重启 ninelives.exe 加载 JSON 规则')
+  if(data.auto===undefined)throw Error('请从 ninelives.exe 启动新版 Studio')
   original={...data.files}
   const requestedSong=new URLSearchParams(location.search).get('song')
   if(requestedSong!==null&&Array.from($('song').options).some(opt=>opt.value===requestedSong))selected.song=Number(requestedSong)

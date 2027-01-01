@@ -18,7 +18,7 @@ http://freepats.zenvoid.org/Guitar/acoustic-guitar.html
 Published under the terms of Creative Commons CC0 public domain dedication:
 https://creativecommons.org/publicdomain/zero/1.0/
 
-Jazz Cat: trimmed, level-matched mono samples for chord playback.
+ninelives: trimmed, level-matched mono samples for chord playback.
 Creative Commons Legal Code
 
 CC0 1.0 Universal

@@ -1,1 +1,1 @@
-Jazz Cat accompaniment presets adapted from Impro-Visor styles and voicings, including the two-beat walking patterns from swing.sty. Modified for Jazz Cat and converted to editable JSON on 2026-12-26. See COPYING.txt and LICENSE.txt (GPL v2 or later).
+ninelives accompaniment presets adapted from Impro-Visor styles and voicings, including the two-beat walking patterns from swing.sty. Modified for ninelives and converted to editable JSON on 2026-12-26. See COPYING.txt and LICENSE.txt (GPL v2 or later).

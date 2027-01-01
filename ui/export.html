@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>ninelives · 乐器模型导出</title>
+<style>
+  body{margin:12vh auto;width:min(90vw,34em);background:#1c1715;color:#ede4d2;font:16px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif}
+  h1{font:italic 32px Georgia;color:#efc78e}
+  button{background:none;color:inherit;border:1px solid #b39469;border-radius:3px;padding:.6em 1em;font:inherit;cursor:pointer}
+  button:hover{color:#efc78e}
+  button:disabled{opacity:.5}
+</style>
+<h1>ninelives</h1>
+<p>选择要导出的 GLB 模型。钢琴沿用原始文件，琴弦和五金在舞台加载时生成。</p>
+<button value="guitar">尼龙吉他</button>
+<button value="bass">低音提琴</button>
+<button value="drums">爵士鼓组</button>
+<p role="status"></p>
+<script src="../Library/instruments.js"></script>
+<script>
+ const statusLine=document.querySelector('[role=status]')
+ const buttons=document.querySelectorAll('button')
+ function lock(value){for(const button of buttons)button.disabled=value}
+ if(!window.buildInstrument){
+   lock(true)
+   statusLine.textContent='请先在 ninelives 目录运行 npm run models，然后刷新页面。'
+ }
+ for(const button of buttons)button.onclick=async()=>{
+   lock(true)
+   statusLine.textContent='正在生成'+button.textContent+'…'
+   try{
+     await window.buildInstrument(button.value)
+     statusLine.textContent=button.value+'.glb 已生成，请在浏览器下载目录查看。'
+   }catch(error){
+     statusLine.textContent=error.message
+   }finally{lock(false)}
+ }
+</script>
+</html>

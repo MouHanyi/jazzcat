@@ -350,7 +350,7 @@ public sealed partial class Arrangement
                 double ratio=(double)excess/margin;
                 if(octaves.NextDouble()<ratio*ratio*ratio*ratio) pitch+=pitch>center?-12:12;
             }
-            // Preserve the chosen octave unless it violates Jazz Cat's hard bass range.
+            // Preserve the chosen octave unless it violates ninelives's hard bass range.
             return pitch<low || pitch>high?file.BassRegister(pitch,pitch,""):pitch;
         }
     }

@@ -125,6 +125,7 @@ function setupScore(result){
   page.onchange=()=>score(+page.value)
   page.disabled=false
   showDuration()
+  showProgress()
   score(pageIndex??0)
 }
 function showDuration(){
@@ -366,7 +367,11 @@ function focusPart(part){
 }
 function paintBeat(beat,force=false){
   if(!takeInfo||!bars)return
-  if(timer&&!force&&!draggingSeek)$('seekRange').value=beat
+  if(timer&&!force&&!draggingSeek){
+    const range=$('seekRange'),prev=range.value
+    range.value=beat
+    if(range.value!==prev)showProgress()
+  }
   displayBeat=beat
   const step=Math.floor(beat*48)
   if(!force&&shownStep===step)return
@@ -457,7 +462,7 @@ function halt(){
   renderController?.abort()
   renderController=null
   clearInterval(timer);timer=null
-  if(!draggingSeek)$('seekRange').value=seekPoint
+  if(!draggingSeek){$('seekRange').value=seekPoint;if(bars)showProgress()}
   $('page').disabled=!bars
   for(const src of sources)src.stop()
   sources.clear()

@@ -1,6 +1,6 @@
-# JazzCat Studio · 3D 乐器
+# ninelives · 3D 乐器
 
-尼龙弦古典吉他、四弦低音提琴与爵士鼓组均为 JazzCat Studio 原创建模。几何和材质生成代码见 ui/instruments.mjs。三角钢琴的来源和许可见下方。
+尼龙弦古典吉他、四弦低音提琴与爵士鼓组均为 ninelives 原创建模。模型生成代码见 ui/instruments.mjs，运行时材质见 ui/finish.mjs。三角钢琴沿用下方的 Grand Atelier 模型，ui/workshop.mjs 增加立体琴弦、琴盖镶线、铰链和琴凳五金。舞台、霓虹字、灯具和反射环境由 ui/club.mjs、ui/marquee.mjs 和 ui/lighting.mjs 在本地生成。界面使用系统字体。
 
 Three.js (MIT), abcjs (MIT) and @breezystack/lamejs (LGPL) licenses are included in vendor/.
 Model rendering uses Three.js. LameJS runs as a separate replaceable worker library.
@@ -17,7 +17,7 @@ Autumn Leaves (Laurent), All The Things You Are (Fake), Fly Me to the Moon (Fake
 ## Concert grand
 
 Grand Atelier by anionex and astra · https://github.com/Anionex/grand-atelier/tree/3a5fe1d96135136afbf3dfa29bc23017e091c56b
-Adapted from the procedural piano model. Exported a static open-lid GLB with the 88 keytops, bench and pedals, omitting hidden action internals and the middle-C guide. JazzCat adds its own lighting and close-up camera.
+Adapted from the procedural piano model. Exported a static open-lid GLB with the 88 keytops, bench and pedals, omitting hidden action internals and the middle-C guide. ninelives adds its own lighting and close-up camera.
 
 MIT License
 

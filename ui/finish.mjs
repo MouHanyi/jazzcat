@@ -1,7 +1,7 @@
 import * as T from 'three'
 
 // Encode tangent-space slopes in linear RGB. The instrument tops use the
-// same UVs as their baked grain, and the lathed cymbals unwrap radially in V.
+// same UVs as their baked grain, and the cymbals use planar UVs on both faces.
 function relief(size,height,amount){
   const texels=new Uint8Array(size*size*4)
   for(let y=0;y<size;y++)for(let x=0;x<size;x++){
@@ -25,14 +25,14 @@ function relief(size,height,amount){
 }
 
 function soundboard(map,bass){
-  const size=1024,c=document.createElement('canvas')
+  const size=512,c=document.createElement('canvas')
   c.width=c.height=size
   const ctx=c.getContext('2d',{willReadFrequently:true})
   ctx.drawImage(map.image,0,0,size,size)
   const data=ctx.getImageData(0,0,size,size).data
   const height=new Float32Array(size*size)
   for(let i=0;i<height.length;i++){
-    const x=i%size,y=i>>10
+    const x=i%size,y=i>>9
     const grain=x+(bass?6:1.6)*Math.cos(y/160+x*.02)
     height[i]=data[i*4+1]/255+.036*Math.sin(grain*.61)+.014*Math.sin(grain*1.64)
   }
@@ -41,34 +41,74 @@ function soundboard(map,bass){
   return normal
 }
 
-function spunBronze(){
-  const size=512,h=new Float32Array(size*size)
-  let seed=231
-  for(let i=0;i<h.length;i++){
-    const u=(i%size)*Math.PI*2/size,v=Math.floor(i/size)*Math.PI*2/size
-    seed=(Math.imul(1664525,seed)+1013904223)>>>0
-    const tooling=Math.sin(87*v+.23*Math.cos(4*u))+Math.sin(137*v)*.48
-    const hammer=Math.cos(38*u+1.8*Math.sin(11*v))*Math.sin(26*v+Math.sin(18*u))
-    h[i]=.075*tooling+.17*hammer+.08*(seed/4294967296-.5)
-  }
-  return relief(size,h,1)
+function spunBronze(map){
+  const size=1024,c=document.createElement('canvas')
+  c.width=c.height=size
+  const ctx=c.getContext('2d')
+  ctx.drawImage(map.image,0,0,size,size)
+  const data=ctx.getImageData(0,0,size,size).data
+  const height=new Float32Array(size*size)
+  for(let i=0;i<height.length;i++)height[i]=data[i*4+1]/255
+  const normal=relief(size,height,.94)
+  normal.flipY=map.flipY
+  return normal
+}
+
+let skin
+function coating(base,coat,roughness){
+ const m=new T.MeshPhysicalMaterial()
+ T.MeshStandardMaterial.prototype.copy.call(m,base)
+ m.defines={STANDARD:'',PHYSICAL:''}
+ m.clearcoat=coat
+ m.clearcoatRoughness=roughness
+ return m
 }
 
 export function finish(id,m){
-  if(m.map)m.map.anisotropy=4
+  if(m.map)m.map.anisotropy=8
   if(id==='piano'&&m.clearcoat===1){
-    m.roughness=.105
-    m.clearcoatRoughness=.065
+    m.color.setHex(0x0c0d10)
+    m.roughness=.166
+    m.clearcoatRoughness=.095
+    m.envMapIntensity=.66
   }
   if((id==='bass'||id==='guitar')&&m.map){
+    const rib=m.name==='Bent ribs'
+    m=coating(m,id==='bass'?.64:.42,rib?.26:.2)
     m.normalMap=soundboard(m.map,id==='bass')
-    m.roughness=id==='bass' ? .32 : .37
+    m.normalScale.setScalar(rib?.065:id==='bass'?.35:.22)
+    m.roughness=id==='bass'?.36:.4
   }
-  if(id==='drums'&&m.metalness>.78&&m.color.r>m.color.b*2){
-    m.normalMap=spunBronze()
-    m.color.multiplyScalar(.8)
-    m.roughness=.415
-    m.metalness=.84
+  if(id==='drums'){
+    if(m.name==='Pearl wrap'){
+      m=coating(m,.84,.145)
+      m.roughness=.31
+    }else if(m.name==='Calfskin'||m.name==='Resonant head'){
+      if(!skin){
+        const h=new Float32Array(256*256)
+        for(let i=0;i<h.length;i++)h[i]=Math.sin(i*749.22+Math.sin(i*44.43))*.06
+        skin=relief(256,h,.64)
+      }
+      m.normalMap=skin
+      m.roughness=.69
+    }else if(m.name==='Pressed felt'||m.name==='Saddle leather'){
+      const felt=m.name==='Pressed felt'
+      m=coating(m,felt?0:.12,.58)
+      m.sheen=felt?.62:.18
+      m.sheenColor.setHex(felt?0xffe6c6:0x9d7155)
+      m.sheenRoughness=.87
+      m.bumpMap=m.map
+      m.bumpScale=felt?.00032:.00065
+    }else if(m.name==='Hammered bronze'){
+      m.normalMap=spunBronze(m.map)
+      m.normalScale.set(.74,.74)
+      m.color.setHex(0xf2e9ce)
+      m.roughness=.43
+      m.metalness=.88
+    }else if(m.metalness>.8){
+      m.metalness=.96
+      m.roughness=.176
+    }
   }
+  return m
 }
-

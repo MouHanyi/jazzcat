@@ -5,7 +5,7 @@ static class Desktop {
     public static void Run(string origin){
         ApplicationConfiguration.Initialize();
         using var window=new Form {
-            Text="JazzCat Studio   ·   0.2.2", MinimumSize=new Size(980,660),
+            Text=$"ninelives   ·   {typeof(Desktop).Assembly.GetName().Version.ToString(3)}", MinimumSize=new Size(980,660),
             Size=new Size(1480,940), StartPosition=FormStartPosition.CenterScreen,
             BackColor=Color.FromArgb(9,8,10),Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath)
         };
@@ -13,7 +13,7 @@ static class Desktop {
         window.Controls.Add(view);
         window.Shown+=async (_,_)=>{
             try{
-                var cache=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"JazzCat","WebView");
+                var cache=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"ninelives","WebView");
                 var env=await CoreWebView2Environment.CreateAsync(null,cache);
                 await view.EnsureCoreWebView2Async(env);
                 var core=view.CoreWebView2;
@@ -24,7 +24,7 @@ static class Desktop {
                     e.Handled=true;
                     if(!e.Uri.StartsWith(origin+"/"))return;
                     using var pending=e.GetDeferral();
-                    var popup=new Form{Owner=window,Text="JazzCat Studio",Size=new Size(1100,800),StartPosition=FormStartPosition.CenterParent};
+                    var popup=new Form{Owner=window,Icon=window.Icon,Text="ninelives",Size=new Size(1100,800),StartPosition=FormStartPosition.CenterParent};
                     var child=new WebView2{Dock=DockStyle.Fill};
                     popup.Controls.Add(child);
                     popup.Show();
@@ -39,7 +39,7 @@ static class Desktop {
                 };
                 view.Source=new Uri(origin+"/");
             }catch(Exception err){
-                MessageBox.Show("请检查 Microsoft Edge WebView2 运行时。\n"+err.Message,"JazzCat Studio");
+                MessageBox.Show("请检查 Microsoft Edge WebView2 运行时。\n"+err.Message,"ninelives");
                 window.Close();
             }
         };

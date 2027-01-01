@@ -1,13 +1,16 @@
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 
-import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniformsLib.js'
-import {film} from './film.mjs'
+import {lightStage,panel,followspot} from './lighting.mjs'
+import {club,contact} from './club.mjs'
+import {dressPiano} from './workshop.mjs'
+import {marquee} from './marquee.mjs'
+import {film,dissolve} from './film.mjs'
 import {finish} from './finish.mjs'
 
 const canvas=document.querySelector('#scene canvas')
 const stage=new T.Scene(),camera=new T.PerspectiveCamera(32,1,.05,65)
-const context=canvas.getContext('webgl2',{antialias:true,powerPreference:'low-power'})
+const context=canvas.getContext('webgl2',{antialias:true,powerPreference:'high-performance'})
 if(!context){
   $('scene').classList.add('fallback')
   for(const [id,name] of Object.entries(names)){
@@ -17,236 +20,170 @@ if(!context){
     $('hotspots').append(button)
   }
 }else{
-const renderer=new T.WebGLRenderer({canvas,context,antialias:true,powerPreference:'low-power'})
-renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+const renderer=new T.WebGLRenderer({canvas,context,antialias:true,powerPreference:'high-performance'})
 renderer.shadowMap.enabled=true
 renderer.shadowMap.autoUpdate=false
 renderer.shadowMap.needsUpdate=true
 renderer.shadowMap.type=T.PCFShadowMap
 renderer.toneMapping=T.ACESFilmicToneMapping
-renderer.toneMappingExposure=1.145
+renderer.toneMappingExposure=1.08
 stage.background=new T.Color(0x0a0607)
 stage.fog=new T.FogExp2(0x140d11,.022)
-const guitarX=2.98
+// All four GLBs use metres. Only the detail viewer normalizes framing.
+const metre=1.42
 const players=[
- ['piano','三角钢琴',-2.61,.26,4.05,.88],
- ['drums','爵士鼓组',0,-1.12,2.96,.06],
- ['bass','低音提琴',1.93,-.24,3.16,-.27],
- ['guitar','尼龙吉他',guitarX,1.04,1.89,-.32]
+ ['piano','三角钢琴',-2.40,-.68,-.39,0],
+ ['drums','爵士鼓组',.21,-1.03,.035,.008],
+ ['bass','低音提琴',2.25,-.35,-.34,0],
+ ['guitar','尼龙吉他',3.06,.90,-.37,.070]
 ]
-const mat=(color,metalness=0,roughness=.6)=>new T.MeshStandardMaterial({color,metalness,roughness})
-const gold=mat(0xb57d3e,.66,.31),black=mat(0x17161a,.3),oak=mat(0x572719)
-function add(geometry,material,x,y,z,parent=stage){
- const m=new T.Mesh(geometry,material)
- m.position.set(x,y,z);parent.add(m);m.receiveShadow=true
- return m
+const reflect=club(stage,renderer,camera)
+const beams=lightStage(stage)
+marquee(stage)
+const loader=new GLTFLoader(),items=[]
+// The stage is static, so one unlit ID pass replaces repeated ray tests
+// against every string, tuning pin and cymbal triangle on pointer movement.
+const picking=new T.Scene(),mask=new T.WebGLRenderTarget(1,1)
+let pixels
+function indexStage(){
+ const w=Math.min(1536,canvas.clientWidth),h=Math.ceil(w/camera.aspect)
+ mask.setSize(w,h)
+ pixels=new Uint8Array(w*h*4)
+ renderer.setRenderTarget(mask)
+ renderer.render(picking,camera)
+ renderer.readRenderTargetPixels(mask,0,0,w,h,pixels)
+ renderer.setRenderTarget(null)
 }
-function cylinder(r,h,m,x,y,z,group){
- return add(new T.CylinderGeometry(r,r,h,48),m,x,y,z,group)
-}
-function block(w,h,d,m,x,y,z,parent){
- return add(new T.BoxGeometry(w,h,d),m,x,y,z,parent)
-}
-let seed=43435
-function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
-function texture(w,h,paint){
- const c=document.createElement('canvas');c.width=w;c.height=h
- paint(c.getContext('2d'),w,h)
- const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t
-}
-const wood=texture(2048,2048,(c,w,h)=>{
- for(let y=0;y<h;y+=32){
-   c.fillStyle='#2b1a14';c.fillRect(0,y,w,32)
-   for(let x=-rand()*580;x<w;x+=580){
-     c.fillStyle='hsl('+(21+4*rand())+' 32% '+(19+rand()*5)+'%)'
-     c.fillRect(x+1,y+1,578,30)
-     for(let i=0;i<95;i++){
-       c.fillStyle=rand()>.4?'#14070019':'#fcb07214'
-       c.fillRect(x+rand()*290,y+1+rand()*29,rand()*290,rand()*1.2)
-     }
-   }
- }
-})
-wood.wrapS=wood.wrapT=T.RepeatWrapping;wood.repeat.set(1.5,1)
-const floor=add(new T.PlaneGeometry(24,15),new T.MeshStandardMaterial({map:wood,roughness:.91,envMapIntensity:.22}),0,-.01,0)
-floor.rotation.x=-Math.PI/2
-// Folded velvet cyclorama
-const drape=new T.PlaneGeometry(29,10,620,34),pos=drape.attributes.position
-for(let i=0;i<pos.count;i++){
- const x=pos.getX(i),y=pos.getY(i),s=x+.014*y*Math.sin(x*1.7)
- pos.setZ(i,.146*Math.sin(s*11)+.056*Math.sin(s*22+.6)+.043*Math.cos(s*5)+.017*x*x)
-}
-drape.computeVertexNormals()
-add(drape,mat(0x451723,0,.96),0,4.86,-4.0)
-for(let i=-1;i<=1;i+=2){
- for(let j=0;j<5;j++)cylinder(.18,8,j%2?black:gold,i*(5.85+j*.32),3.94,-2+j*.72)
-}
-const carpet=texture(1024,640,(c,w,h)=>{
- c.fillStyle='#411821';c.fillRect(0,0,w,h)
- for(let i=0;i<10;i++){
-   c.strokeStyle=['#874735','#c89965','#231d23','#623025'][i%4]
-   c.lineWidth=i===6?11:3;const k=5+6*i;c.strokeRect(k,k,w-2*k,h-2*k)
- }
- for(let y=0;y<13;y++)for(let x=0;x<22;x++){
-   c.save();c.translate(80+x*41,75+y*41);c.rotate(Math.PI/4)
-   c.fillStyle='#a365464f';c.fillRect(-10,-10,20,20);c.fillStyle='#1a0e1c88';c.fillRect(-6,-6,12,12);c.restore()
- }
-})
-const rug=add(new T.PlaneGeometry(3.63,2.48),new T.MeshStandardMaterial({map:carpet}),0,0,-1.12)
-rug.rotation.x=-Math.PI/2
-const glow=texture(256,256,c=>{
- const g=c.createRadialGradient(128,128,0,128,128,128)
- g.addColorStop(0,'#fff');g.addColorStop(.31,'#ffffff80');g.addColorStop(1,'#ffffff00')
- c.fillStyle=g;c.fillRect(0,0,256,256)
-})
-function halo(x,y,z,size,color,opacity){
- const sprite=new T.Sprite(new T.SpriteMaterial({map:glow,color,opacity,transparent:true,depthWrite:false,blending:T.AdditiveBlending}))
- sprite.position.set(x,y,z);sprite.scale.setScalar(size);stage.add(sprite)
-}
-// Local softboxes supply broad highlights without ambient or environment light.
-RectAreaLightUniformsLib.init()
-function panel(scene,from,to,w,h,power,color=0xfff3e5){
- const light=new T.RectAreaLight(color,power,w,h)
- light.position.set(...from)
- light.lookAt(...to)
- scene.add(light)
-}
-panel(stage,[-6.9,5.1,-2.3],[-2.8,1.6,0],2.4,.48,4.2)
-panel(stage,[.2,4.4,-3.1],[0,.9,0],4.8,1.25,4.2)
-panel(stage,[.6,2.6,5.8],[.2,1,0],5.4,2.4,4.6)
-function softSpot(x,z,tx,tz,power,angle){
- const lamp=new T.SpotLight(0xffeed9,power,15,angle,.94,2)
- lamp.position.set(x,5.8,z)
- lamp.target.position.set(tx,.7,tz)
- lamp.castShadow=true
- lamp.shadow.mapSize.set(1024,1024)
- lamp.shadow.radius=4.5
- lamp.shadow.normalBias=.008
- lamp.shadow.bias=-.00025
- stage.add(lamp,lamp.target)
-}
-softSpot(-3.8,3.1,-1.65,-.4,212,.87)
-softSpot(3.7,3.4,1.94,-.18,196,.84)
-for(const x of [-3.62,3.62]){
- const y=3.41,z=-2.4
- cylinder(.012,3,black,x,y+1.65,z)
- cylinder(.15,.25,black,x,y+.06,z)
- cylinder(.155,.03,gold,x,y-.06,z)
- add(new T.SphereGeometry(.099),new T.MeshBasicMaterial({color:0xffeed0}),x,y-.11,z)
- halo(x,y-.16,z+.08,1.32,0xffce99,.13)
-}
-const shadow=new T.MeshBasicMaterial({map:glow,color:0x050202,transparent:true,opacity:.62,depthWrite:false})
-const loader=new GLTFLoader(),items=[],ray=new T.Raycaster()
-let over
-$('inspector').addEventListener('close',()=>select(null))
+let over=null,cueTimer,active=null
 function select(item){
  if(item===over)return
  over=item
  for(const it of items){
   const on=it===over
-  for(const m of it.materials){
-    m.emissive.copy(m.userData.base)
-    if(on)m.emissive.add(new T.Color(.073,.034,.009))
-  }
-  it.pool.visible=on
   it.btn.classList.toggle('lit',on)
  }
  canvas.style.cursor=over?'pointer':'default'
- paint()
+ clearTimeout(cueTimer)
+ if(active!==over)cueTimer=setTimeout(()=>{
+   active=over
+   showCue(active,still.matches?0:active?300:430)
+ },over?48:115)
 }
 const project=v=>{v.project(camera);return [(1+v.x)*canvas.clientWidth/2,(1-v.y)*canvas.clientHeight/2]}
-const expose=film(renderer,stage,camera)
-function paint(){
- expose()
- for(const item of items){
-   const [x,y]=project(item.base.clone())
-   item.btn.style.left=x+'px';item.btn.style.top=y+'px'
+const expose=film(renderer,stage,camera,beams)
+const setLight=followspot(stage,renderer,beams)
+const showCue=dissolve(renderer,item=>{
+ const cone=setLight(item)
+ // Keep the soloist's lacquer and metal reflections readable. These
+ // materials are shared with the inspector, so restore them immediately.
+ const highlights=new Map()
+ item?.group.traverse(o=>{
+   if(!o.isMesh)return
+   for(const m of Array.isArray(o.material)?o.material:[o.material]){
+     if(!m.isMeshStandardMaterial||m.envMap)continue
+     highlights.set(m,m.envMapIntensity)
+     m.envMap=stage.environment
+     m.envMapIntensity=m.name==='Hammered bronze'?1.12:item.id==='piano'?.67:.46
+   }
+ })
+ try{
+   reflect()
+   expose(cone)
+ }finally{
+   for(const [m,power] of highlights){m.envMap=null;m.envMapIntensity=power}
  }
- const [x,y]=project(new T.Vector3(0,3.19,-3.66))
- $('sign').style.left=x+'px';$('sign').style.top=Math.max(y,88+$('sign').offsetHeight*.56)+'px'
+})
+let pending=0
+function paint(){
+ if(items.length!==players.length)return
+ cancelAnimationFrame(pending)
+ pending=requestAnimationFrame(()=>{
+   indexStage()
+   showCue(active,0,true)
+   for(const item of items){
+     const [x,y]=project(item.base.clone())
+     item.btn.style.left=x+'px';item.btn.style.top=y+'px'
+   }
+   if(!$('scene').classList.contains('loaded')){
+     $('scene').classList.add('loaded')
+     reveal()
+   }
+ })
 }
 function resize(){
  const w=canvas.clientWidth,h=canvas.clientHeight
  if(!w||!h)return
+ const dpr=Math.min(Math.max(devicePixelRatio,1.25),1.8,Math.sqrt(3100000/(w*h)))
+ if(renderer.getPixelRatio()!==dpr)renderer.setPixelRatio(dpr)
  renderer.setSize(w,h,false)
  camera.aspect=w/h
- const dist=Math.max(9.95,16.7/camera.aspect)
- camera.position.set(0,1.54+dist*.265,dist)
- camera.lookAt(0,1.44,0)
+ const dist=Math.max(10.18,16.7/camera.aspect)
+ camera.position.set(0,1.5+dist*.216,dist)
+ camera.lookAt(0,1.50,0)
  camera.updateProjectionMatrix()
  paint()
 }
 new ResizeObserver(resize).observe(canvas)
 resize()
-for(const [id,name,x,z,size,angle] of players){
+for(const [id,name,x,z,angle,lift] of players){
+ const height=lift*metre
  const btn=document.createElement('button')
- btn.type='button';btn.textContent='';btn.dataset.id=id
+ btn.type='button';btn.textContent=name;btn.dataset.id=id
  btn.setAttribute('aria-label',name+' · 调音')
  btn.onclick=()=>showPart(id)
  $('hotspots').append(btn)
  loader.load('/models/'+id+'.glb',({scene:model})=>{
+   if(id==='piano')dressPiano(model)
    const bounds=new T.Box3().setFromObject(model),dims=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3())
-   const group=new T.Group(),materials=new Set()
+   const group=new T.Group(),materials=new Map()
    model.position.sub(center);model.position.y+=dims.y/2
    group.add(model)
    group.rotation.y=angle
-   const scale=size/Math.max(dims.x,dims.y,dims.z)
-   group.scale.setScalar(scale)
-   group.position.set(x,id==='guitar' ? .135 : .015,z)
+   group.scale.setScalar(metre)
+   group.position.set(x,height,z)
    model.traverse(o=>{
       if(!o.isMesh)return
+      if(o.userData.pedal)group.userData.hasPedals=true
       o.castShadow=true;o.receiveShadow=true
       if(id==='piano'&&o.userData.midi)o.castShadow=false
-      for(const m of [o.material].flat()){
-        if(!m.emissive)continue
-        m.userData.base=m.emissive.clone()
-        if(!materials.has(m))finish(id,m)
-        materials.add(m)
+      function coat(m){
+        if(!m.isMeshStandardMaterial)return m
+        if(!materials.has(m))materials.set(m,finish(id,m))
+        return materials.get(m)
       }
+      o.material=Array.isArray(o.material)?o.material.map(coat):coat(o.material)
    })
    stage.add(group)
+   const silhouette=group.clone()
+   const ink=new T.MeshBasicMaterial({color:new T.Color((items.length+1)/5,0,0),side:T.DoubleSide})
+   silhouette.traverse(o=>{if(o.isMesh)o.material=ink})
+   picking.add(silhouette)
+   contact(stage,id,group)
    renderer.shadowMap.needsUpdate=true
-   const w=id==='piano'?3.55:id==='drums'?3.2:1.5
-   for(const [mat,y] of [[shadow,.009],[new T.MeshBasicMaterial({map:glow,color:0xffba68,opacity:.26,transparent:true,blending:T.AdditiveBlending,depthWrite:false}),.011]]){
-     const pool=add(new T.PlaneGeometry(w,w*.76),mat,x,y,z)
-     pool.rotation.x=-Math.PI/2
-     if(mat!==shadow){
-       pool.visible=false
-       const item={id,group,btn,pool,materials,base:new T.Vector3(x,0,z+w*.31)}
-       items.push(item)
-       btn.onfocus=btn.onmouseenter=()=>select(item)
-       btn.onblur=btn.onmouseleave=()=>select(null)
-       btn.dataset.ready='true'
-     }
-   }
+   const item={id,group,btn,base:new T.Vector3(x,height,z+({piano:.86,drums:1.12,bass:.19,guitar:.18})[id])}
+   items.push(item)
+   btn.onfocus=()=>select(item)
+   btn.onblur=()=>select(null)
+   btn.dataset.ready='true'
    paint()
  },undefined,()=>{
    btn.textContent=name;btn.classList.add('missing')
-   items.push({btn,base:new T.Vector3(x,0,z),group:new T.Group(),materials:[],pool:{}})
+   items.push({id,btn,base:new T.Vector3(x,0,z),group:new T.Group()})
    paint()
  })
 }
-// Guitar stand
-for(const dir of [-1,1]){
- const leg=cylinder(.021,.77,black,guitarX+.21*dir,.31,1.02)
- leg.rotation.z=dir*.62
- cylinder(.04,.12,gold,guitarX+.33*dir,.07,1.02)
-}
 function hit(e){
+ if(!pixels)return null
  const rect=canvas.getBoundingClientRect()
- ray.setFromCamera(new T.Vector2((e.clientX-rect.x)*2/rect.width-1,1-(e.clientY-rect.y)*2/rect.height),camera)
- let target=null,min=Infinity
- for(const it of items){
-   const result=ray.intersectObject(it.group,true)[0]
-   if(result&&result.distance<min){target=it;min=result.distance}
- }
- return target
+ const x=Math.floor((e.clientX-rect.left)*mask.width/rect.width)
+ const y=mask.height-1-Math.floor((e.clientY-rect.top)*mask.height/rect.height)
+ const id=Math.round(pixels[4*(y*mask.width+x)]/51)
+ return items[id-1]??null
 }
-canvas.onpointermove=e=>select(hit(e))
+canvas.onpointermove=e=>{if(e.pointerType!=='touch')select(hit(e))}
+window.addEventListener('blur',()=>select(null))
 canvas.onpointerleave=()=>{if(!$('inspector').open)select(null)}
 canvas.onclick=e=>{const item=hit(e);if(item)showPart(item.id)}
-
-
 
 // A separate turntable shares geometry and textures with the stage.
 const viewer=$('model').querySelector('canvas'),detail=new T.Scene()
@@ -256,29 +193,94 @@ let display,frame,drag,last,hold=0,closeup=false,magnification=1
 const zoom=document.createElement('button')
 zoom.id='keyView'
 $('model').append(zoom)
-const keyboard=new T.Vector3()
-function viewKeys(on){
+const pedalView=document.createElement('button')
+pedalView.id='pedalView'
+pedalView.hidden=true
+$('model').append(pedalView)
+const headView=document.createElement('button')
+headView.id='headView'
+headView.hidden=true
+$('model').append(headView)
+const bridgeFocus=new T.Vector3(),headFocus=new T.Vector3()
+let pedalsOnly=false,atHead=false
+const focus=new T.Vector3()
+const still=matchMedia('(prefers-reduced-motion: reduce)')
+let current,restX,restY,dirty=true
+const closeViews={
+ piano:['键盘近景',.82,0],
+ guitar:['琴桥与音孔',.095,-.18],
+ bass:['琴码与音孔',.36,-.31],
+ drums:['俯看鼓组',1.28,Math.PI]
+}
+function viewDetail(on,pedals=false,head=false){
+  atHead=head
+  if(current==='bass'||current==='guitar'||current==='piano'){
+    focus.copy(head?headFocus:bridgeFocus)
+    headView.textContent=head?'查看全貌':current==='piano'?'谱架近景':'琴头近景'
+    headView.setAttribute('aria-pressed',String(head))
+  }
+  pedalsOnly=pedals
+  if(current==='drums'){
+    const bounds=new T.Box3()
+    pivot.children[0].updateMatrix()
+    pivot.children[0].traverse(o=>{
+      if(!o.isMesh)return
+      o.visible=!pedals||!!o.userData.pedal
+      if(pedals&&o.visible)bounds.union(o.geometry.boundingBox)
+    })
+    if(pedals){
+      const copy=pivot.children[0]
+      copy.children[0].updateMatrix()
+      bounds.getCenter(focus).applyMatrix4(copy.children[0].matrix).applyMatrix4(copy.matrix)
+    }
+    else focus.set(0,0,0)
+    pedalView.textContent=pedals?'查看全貌':'查看踏板'
+    pedalView.setAttribute('aria-pressed',String(pedals))
+  }
   magnification=1
   closeup=on
-  zoom.textContent=on?'查看全琴':'键盘近景'
-  zoom.setAttribute('aria-pressed',String(on))
-  pivot.rotation.set(on ? .82 : .38,on ? 0 : -.62,0)
-  hold=performance.now()+1200
+  const [text,x,y]=closeViews[current]
+  zoom.textContent=on&&!pedals&&!head?'查看全貌':text
+  zoom.setAttribute('aria-pressed',String(on&&!pedals&&!head))
+  pivot.rotation.set(pedals?.49:on?x:restX,pedals?Math.PI-.34:on?y:restY,0)
+  if(head)pivot.rotation.set(current==='piano'?.36:.19,current==='bass'?-1.02:current==='piano'?-.12:-.24,0)
+  hold=performance.now()+2800
   fit()
 }
-zoom.onclick=()=>viewKeys(!closeup)
+zoom.onclick=()=>viewDetail(!closeup||pedalsOnly||atHead)
+headView.onclick=()=>viewDetail(!atHead,false,!atHead)
+pedalView.onclick=()=>viewDetail(!pedalsOnly,!pedalsOnly)
+zoom.hidden=true
 detail.add(pivot)
-panel(detail,[1.6,2.5,2.1],[0,0,0],2.4,1.6,11)
-panel(detail,[-2.5,.8,1.4],[0,0,0],1.3,3,6,0xfffaf4)
-panel(detail,[-1.1,2.6,-2.4],[0,0,0],3.1,1.3,4)
+detail.environment=stage.environment
+detail.environmentIntensity=.72
+panel(detail,[1.6,2.5,2.1],[0,0,0],2.4,1.6,4.0)
+panel(detail,[-2.5,.8,1.4],[0,0,0],1.3,3,3.8,0xcedfff)
+panel(detail,[-1.1,2.6,-2.4],[0,0,0],3.1,1.3,8,0xffcf8c)
+// The narrow key projects the strings, bridge and hardware across the
+// instrument. Keep the broad reflections independent of the shadow map.
+const key=new T.DirectionalLight(0xffebd5,1.2)
+key.position.set(-2.2,3.2,3.4)
+key.castShadow=true
+key.shadow.mapSize.set(1536,1536)
+key.shadow.normalBias=.0011
+key.shadow.bias=-.00019
+key.shadow.radius=2.6
+Object.assign(key.shadow.camera,{left:-1.48,right:1.48,top:1.48,bottom:-1.48,near:2,far:8})
+key.shadow.camera.updateProjectionMatrix()
+detail.add(key,key.target)
 function fit(){
   const w=viewer.clientWidth,h=viewer.clientHeight
   if(!display||!w||!h)return
-  display.setSize(w,h,false)
+  if(viewer.width!==Math.floor(w*display.getPixelRatio())||viewer.height!==Math.floor(h*display.getPixelRatio()))
+    display.setSize(w,h,false)
   lens.aspect=w/h
-  lens.position.z=closeup?pivot.scale.x*2.72/lens.aspect:4.3/Math.min(1,lens.aspect)
+  const near=atHead?pivot.scale.x*metre*(current==='piano'?1.87:current==='bass'?.55:.31):pedalsOnly?pivot.scale.x*metre*1.66:current==='piano'?pivot.scale.x*metre*3.06:current==='drums'?4.38:2.12
+  const aspect=current==='bass'||current==='guitar'?Math.min(.84,lens.aspect):Math.min(1,lens.aspect)
+  lens.position.z=(closeup?near/aspect:4.3/Math.min(1,lens.aspect))
   lens.zoom=magnification
   lens.updateProjectionMatrix()
+  dirty=true
 }
 new ResizeObserver(fit).observe(viewer)
 viewer.addEventListener('wheel',e=>{
@@ -289,44 +291,65 @@ viewer.addEventListener('wheel',e=>{
 },{passive:false})
 function spin(time){
   if(!$('inspector').open)return
-  if(!drag&&!closeup&&time>hold)pivot.rotation.y-=Math.min(time-last,60)*.00021
+  if(!drag&&!closeup&&!still.matches&&time>hold){
+    pivot.rotation.y-=Math.min(time-last,60)*.00021
+    dirty=true
+  }
   last=time
-  pivot.position.set(0,0,0)
-  if(closeup)pivot.position.copy(keyboard).multiplyScalar(-pivot.scale.x).applyQuaternion(pivot.quaternion)
-  display.render(detail,lens)
+  if(dirty){
+    pivot.position.set(0,0,0)
+    if(closeup)pivot.position.copy(focus).multiplyScalar(-pivot.scale.x).applyQuaternion(pivot.quaternion)
+    display.render(detail,lens)
+    dirty=false
+  }
   frame=requestAnimationFrame(spin)
 }
 window.addEventListener('inspect',({detail:id})=>{
+  select(null)
   const source=items.find(it=>it.id===id)?.group
-  if(!source?.children.length)return
+  zoom.hidden=!source?.children.length
+  pedalView.hidden=id!=='drums'||!source?.userData.hasPedals
+  headView.hidden=zoom.hidden||id==='drums'
+  viewer.hidden=zoom.hidden
+  viewer.nextElementSibling.hidden=zoom.hidden
+  if(zoom.hidden)return
+  current=id
   if(!display){
     display=new T.WebGLRenderer({canvas:viewer,alpha:true,antialias:true})
-    display.setPixelRatio(Math.min(devicePixelRatio,1.6))
+    display.shadowMap.enabled=true
+    display.shadowMap.type=T.PCFShadowMap
+    display.setPixelRatio(Math.min(Math.max(1.45,devicePixelRatio),1.8))
     display.toneMapping=T.ACESFilmicToneMapping
-    display.toneMappingExposure=1.04
+    display.toneMappingExposure=.93
   }
   magnification=1
-  select(null)
   const copy=source.clone()
   copy.position.set(0,0,0)
   copy.rotation.set(0,0,0)
   const bounds=new T.Box3().setFromObject(copy),size=bounds.getSize(new T.Vector3())
   copy.position.copy(bounds.getCenter(new T.Vector3())).negate()
   pivot.clear()
-  pivot.add(copy)
-  pivot.scale.setScalar(({piano:2.1,drums:1.91,bass:2.23,guitar:2.23}[id])/Math.max(Math.hypot(size.x,size.z)*.91,size.y))
-  pivot.rotation.set((id==='drums'||id==='piano') ? .27 : 0,id==='piano' ? .55 : source.rotation.y,0,'XYZ')
-  zoom.hidden=id!=='piano'
-  closeup=false
+  pivot.scale.setScalar(({piano:2.38,drums:2.14,bass:2.36,guitar:2.34}[id])/Math.max(Math.hypot(size.x,size.z)*.91,size.y))
+  restX=id==='drums'?.3:id==='piano'?.32:0
+  restY=id==='piano'?-.76:id==='drums'?-.56:source.rotation.y
+  focus.set(0,0,0)
   if(id==='piano'){
     copy.updateMatrixWorld(true)
     const keys=new T.Box3()
     copy.traverse(o=>{if(o.userData.midi)keys.expandByObject(o)})
-    keys.getCenter(keyboard)
-    viewKeys(false)
+    keys.getCenter(bridgeFocus)
+    copy.children[0].children[0].localToWorld(headFocus.set(0,1.054,-.87))
+  }else if(id==='guitar'||id==='bass'){
+    // Centres in the original instrument geometry, in metres.
+    focus.set(0,id==='guitar'?.27:.79,id==='guitar'?.055:.17)
+    bridgeFocus.copy(copy.children[0].localToWorld(focus))
+    headFocus.set(0,id==='guitar'?.894:1.953,id==='guitar'?.042:.089)
+    copy.children[0].localToWorld(headFocus)
   }
-  fit()
+  pivot.add(copy)
+  viewDetail(false)
   last=performance.now()
+  hold=last+2400
   cancelAnimationFrame(frame)
   frame=requestAnimationFrame(spin)
 })
@@ -337,8 +360,9 @@ viewer.onpointerdown=e=>{
 viewer.onpointermove=e=>{
   if(!drag)return
   pivot.rotation.y+=(e.clientX-drag[0])*.012
-  if(closeup)pivot.rotation.y=T.MathUtils.clamp(pivot.rotation.y,-.43,.43)
-  pivot.rotation.x=T.MathUtils.clamp(pivot.rotation.x+(e.clientY-drag[1])*.009,closeup ? .16 : -1.2,1.2)
+  if(closeup&&!atHead&&current!=='drums'&&current!=='piano')pivot.rotation.y=T.MathUtils.clamp(pivot.rotation.y,-.43,.43)
+  pivot.rotation.x=T.MathUtils.clamp(pivot.rotation.x+(e.clientY-drag[1])*.009,closeup&&current==='piano'?.16:-1.2,1.56)
+  dirty=true
   drag=[e.clientX,e.clientY]
 }
 viewer.onlostpointercapture=()=>{drag=null;hold=performance.now()+1800}
