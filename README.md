@@ -2,9 +2,9 @@
 
 新版预设写入 `%LOCALAPPDATA%\ninelives\Presets`。未保存过的预设和 Walking 配置会回读旧版数据，旧文件保持不变。
 
-Windows x64 爵士乐生成器 · Demo 0.2.3
+Windows x64 爵士乐生成器 · Demo 0.2.4
 
-完整解压到可写目录，双击 ninelives.exe。需要 Windows 10/11 和 Microsoft Edge WebView2 Runtime。程序使用本机回环连接，无需启动游戏、安装开发工具或登录。保留整个文件夹。
+完整解压到可写目录，双击 ninelives.exe。需要 Windows 10/11 和 Microsoft Edge WebView2 Runtime。Windows 便携包已包含 Java 运行时。程序使用本机回环连接，无需启动游戏、安装开发工具或登录。保留整个文件夹。
 
 1. 在舞台上方选择风格和预设。左下角选曲，拖动曲名下方的进度条可从指定位置起播。底部中央可重新抽取、播放或停止、切换循环，右下角调节速度。鼠标静止 3.5 秒后菜单和播放区收起，移动即可显示。
 2. 点击乐器打开详情。拖动模型改变视角，滚轮缩放。左上角可切换至钢琴的完整 88 键、鼓组俯视或弦乐器琴桥和音孔近景。系统开启减少动态效果时，模型停止自动旋转。右侧「演奏」调整当前风格支持的技法，「混音与 EQ」调整音量、声像、空间混响和均衡。Esc 返回舞台。
@@ -15,7 +15,7 @@ Windows x64 爵士乐生成器 · Demo 0.2.3
 
 ## 本机鼓组
 
-启动时优先检查程序旁的 HQJazzKit 目录，其次检查 `%LOCALAPPDATA%\ninelives\HQJazzKit`。可放入自己获授权的同名 WAV，名称为 Ride、Crash、HHClosed、HHOpen、HHPedal、Kick1、SnareHit、SnareSide、Tom2、Tom3、Tom4 加 2、5、7 三档力度，例如 Ride7.wav。点鼓组查看发现的采样数量。私有发布包附带 33 个本机鼓采样，仅限个人使用，源码不包含这些额外采样，缺失的鼓件使用合成音，鼓刷采样随包提供。
+启动时优先检查程序旁的 HQJazzKit 目录，其次检查 `%LOCALAPPDATA%\ninelives\HQJazzKit`。可放入自己获授权的同名 WAV，名称为 Ride、Crash、HHClosed、HHOpen、HHPedal、Kick1、SnareHit、SnareSide、Tom2、Tom3、Tom4 加 2、5、7 三档力度，例如 Ride7.wav。点鼓组查看发现的采样数量。缺失的鼓件使用合成音，鼓刷采样随包提供。
 
 ninelives 提供 Swing Jazz 和 Bossa Nova 两种风格。五首内置曲目用于选择旋律和和声，变奏根据本地规则生成。第三方模型、乐器采样和依赖见 [CREDITS.md](CREDITS.md)。
 
@@ -23,13 +23,15 @@ ninelives 提供 Swing Jazz 和 Bossa Nova 两种风格。五首内置曲目用�
 
 TODO 商用前替换本机鼓组或核实再分发授权。
 
-启用 Git LFS 后检出 main 分支。在 Windows 上使用 .NET 8 SDK。
+在 Windows x64 上安装 JDK 21 或更高版本、Maven 和 Git LFS。运行以下命令构建并启动 Java 生成器。
 
     git lfs pull
-    dotnet run
-    dotnet publish -c Release -r win-x64 --self-contained true
+    mvn -f java/pom.xml package
+    java --enable-native-access=ALL-UNNAMED -jar java/target/ninelives.jar
 
-网页资源已随源码提供。修改三维展示代码后运行 npm ci 和 npm run build。测试接口通过 ninelives.exe --test 启动，地址写入标准输出。
+运行 java\desktop.cmd 构建含 Java 运行时的便携版，输出目录为 Library\Desktop\ninelives。重新打包前先移走上次的输出目录。
+
+网页资源已随源码提供。修改三维展示代码后运行 npm ci 和 npm run build。测试接口通过 java -jar java/target/ninelives.jar --test 启动，地址写入标准输出。
 
 若修改了 `ui/instruments.mjs`，先运行 `npm run models`，在 Edge 打开 [模型导出页](ui/export.html)，分别下载并替换 `models` 中对应的 GLB 文件，再构建应用。钢琴的附加部件在 `ui/workshop.mjs` 中生成，只需重新运行 `npm run build`。
 

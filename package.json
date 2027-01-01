@@ -1,7 +1,7 @@
 {
   "name": "ninelives",
   "private": true,
-  "version": "0.2.3",
+  "version": "0.2.4",
   "scripts": {
     "build": "esbuild ui/stage.mjs --bundle --minify --outfile=stage.js",
     "models": "esbuild ui/instruments.mjs --bundle --outfile=Library/instruments.js"
